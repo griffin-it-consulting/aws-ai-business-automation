@@ -16,6 +16,22 @@ AWS Architecture Series 07/07 &nbsp;·&nbsp; Architecture V2 &nbsp;·&nbsp; Engi
 
 An inspectable local foundation for evaluating lead handling, response preparation, human review and simulated delivery. The first edition provides persistent execution history and repeatable sales scenarios.
 
+![Synthetic local sales report](assets/sales-report.png)
+
+<div align="center"><sub>Local report with synthetic data.</sub></div>
+
+## Quick start
+
+Python 3.10+ from the project root.
+
+```bash
+python -m automation_platform demo
+```
+
+Open `.local/report.html`. Running the same demo again preserves one contact and one simulated delivery. The demo uses synthetic records and fixed response templates. Local reviewer names represent test actors.
+
+[Installation and CLI](QUICKSTART.md) · [Demo guide](commercial/DEMO-GUIDE.md)
+
 ## Business value
 
 For sales operations teams and consultants who need to inspect lead capture, response ownership and decision evidence before integrating a real CRM or delivery channel.
@@ -52,6 +68,10 @@ flowchart LR
 
 [Architecture and trust boundaries](architecture/README.md) · [Editable diagram](architecture/local-sales.mmd)
 
+## Local report preview
+
+The screenshot shows this project's generated local report with synthetic data.
+
 ## Current delivery
 
 | Component | Status |
@@ -65,24 +85,6 @@ flowchart LR
 | External CRM, WhatsApp, n8n and AI providers | Planned |
 
 [Implementation status](IMPLEMENTATION-STATUS.md) · [Full target specification](docs/TARGET-DIRECTIVE.md)
-
-## Quick start
-
-Python 3.10+ from the project root.
-
-```bash
-python -m automation_platform demo
-```
-
-Open `.local/report.html`. Running the same demo again preserves one contact and one simulated delivery. The demo uses synthetic records and fixed response templates. Local reviewer names represent test actors.
-
-[Installation and CLI](QUICKSTART.md) · [Demo guide](commercial/DEMO-GUIDE.md)
-
-## Local report preview
-
-![Synthetic local sales report](assets/sales-report.png)
-
-The screenshot shows this project's generated local report with synthetic data.
 
 ## Configurable workflows
 
@@ -99,15 +101,15 @@ python -m unittest discover -s tests -v
 python scripts/package.py
 ```
 
+## Source and security
+
+[Python runtime](automation_platform/) · [Tests](tests/) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Costs](COST-ESTIMATION.md) · [Integration status](INTEGRATION-COMPATIBILITY.md)
+
 ## Delivery and commercial enquiries
 
 The source package includes the local Sales Kit, tests, installation scripts, architecture documentation and SHA-256 checksums. The complete platform remains under development. [Product scope](PRODUCT.md) · [Roadmap](COMMERCIAL-ROADMAP.md) · [License](LICENSE.md)
 
 For implementation and licensing discussions, contact [Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/). Specify your intended workflow, customer systems and acceptance requirements.
-
-## Source and security
-
-[Python runtime](automation_platform/) · [Tests](tests/) · [Security](SECURITY.md) · [Privacy](PRIVACY.md) · [Costs](COST-ESTIMATION.md) · [Integration status](INTEGRATION-COMPATIBILITY.md)
 
 ## Author and credentials
 
