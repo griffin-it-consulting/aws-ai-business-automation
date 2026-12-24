@@ -1,12 +1,18 @@
-![AWS AI Business Automation](assets/banner.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS AI Business Automation Platform
 
 **Review sales approvals and consent before connecting a CRM or sending messages.**
 
-Architecture V2 · Series 07/07 · Engineering preview 0.2.0 · Target 1.0.0
+[![Check status](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
-[Español](README.es.md)
+AWS Architecture Series 07/07 &nbsp;·&nbsp; Architecture V2 &nbsp;·&nbsp; Engineering preview 0.2.0 &nbsp;·&nbsp; Target 1.0.0 &nbsp;·&nbsp; [Español](README.es.md)
+
+[Architecture](#architecture) &nbsp;·&nbsp; [Quick start](#quick-start) &nbsp;·&nbsp; [Validation](#validation) &nbsp;·&nbsp; [Commercial enquiries](#delivery-and-commercial-enquiries)
+
+</div>
 
 An inspectable local foundation for evaluating lead handling, response preparation, human review and simulated delivery. The first edition provides persistent execution history and repeatable sales scenarios.
 
@@ -84,6 +90,8 @@ Version 0.2.0 adds versioned JSON workflows, configurable qualification intents,
 
 ## Validation
 
+**On every change:** GitHub Actions runs 21 Python tests, the local demo and packaging on Linux and Windows. [See the results](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
+
 Eighteen local acceptance tests cover replay across restart, concurrency, rejected/expired approvals, changed payloads, consent revocation and input validation. [Recorded evidence](VALIDATION.md)
 
 ```bash
@@ -103,7 +111,12 @@ For implementation and licensing discussions, contact [Emanuel Gonzalez Michea](
 
 ## Author and credentials
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" alt="CompTIA Security+ ce"></a>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+
+<div align="center">
+
+← [06 Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops) &nbsp;·&nbsp; [Full series](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/README.en.md#aws-architecture-series)
+
+</div>

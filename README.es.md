@@ -1,10 +1,18 @@
-![AWS AI Business Automation](assets/banner.png)
+<div align="center">
+
+<a href="https://github.com/griffin-it-consulting"><img src="assets/griffin-mark.png" alt="Griffin IT Consulting" width="60"></a>
 
 # AWS AI Business Automation Platform
 
 **Revisa aprobaciones y consentimiento antes de conectar un CRM o enviar mensajes.**
 
-Arquitectura V2 · Serie 07/07 · Vista previa de ingeniería 0.2.0 · Objetivo 1.0.0 · [English](README.md)
+[![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
+
+Serie de arquitectura AWS 07/07 &nbsp;·&nbsp; Arquitectura V2 &nbsp;·&nbsp; Vista previa de ingeniería 0.2.0 &nbsp;·&nbsp; Objetivo 1.0.0 &nbsp;·&nbsp; [English](README.md)
+
+[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Validación](#validación) &nbsp;·&nbsp; [Consultas comerciales](#distribución-y-consultas-comerciales)
+
+</div>
 
 Base local para evaluar captación de leads, preparación de respuestas, revisión humana y entrega simulada. Esta primera edición conserva el historial y permite repetir escenarios comerciales con resultados inspeccionables.
 
@@ -68,7 +76,7 @@ python -m automation_platform demo
 
 Abre `.local/report.html`. Al repetir la demostración se conservan un contacto y un envío simulado. Los datos son sintéticos y las respuestas usan plantillas deterministas. Los revisores locales representan actores de prueba.
 
-Windows dispone de `scripts/install.ps1` y Bash de `scripts/install.sh`. El instalador crea un entorno virtual local. La ejecución nativa Linux está pendiente de prueba.
+Windows dispone de `scripts/install.ps1` y Bash de `scripts/install.sh`. El instalador crea un entorno virtual local. El instalador Linux está pendiente de prueba.
 
 [Instalación y CLI](QUICKSTART.md) · [Guía de demostración](commercial/DEMO-GUIDE.md)
 
@@ -83,6 +91,8 @@ La captura corresponde al reporte propio del proyecto ejecutado localmente.
 La versión 0.2.0 incorpora contratos JSON versionados, reglas de calificación, vigencia de aprobaciones y pausa/reanudación persistentes. Ejecuta `python -m automation_platform configure`, valida la configuración y reanuda la misma ejecución después de aprobarla. [Guía de workflows](docs/WORKFLOWS.md) · [Ejemplo](config/sales-workflow.json)
 
 ## Validación
+
+**En cada cambio:** GitHub Actions ejecuta 21 pruebas Python, la demo local y el empaquetado en Linux y Windows. [Ver los resultados](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
 Dieciocho pruebas locales comprueban repetición tras reinicio, concurrencia, expiración, rechazo, cambios de contenido, consentimiento y validación de entradas.
 
@@ -107,7 +117,12 @@ Para definir una implementación, contacta a **Emanuel Gonzalez Michea** e indic
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" alt="AWS Certified Developer – Associate"></a>
-<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" alt="CompTIA Security+ ce"></a>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+
+<div align="center">
+
+← [06 Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws)
+
+</div>
