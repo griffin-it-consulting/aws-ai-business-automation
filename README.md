@@ -1,4 +1,4 @@
-![AWS AI Business Automation](assets/banner.svg)
+![AWS AI Business Automation](assets/banner.png)
 
 # AWS AI Business Automation Platform
 
@@ -22,7 +22,7 @@ For sales operations teams and consultants who need to inspect lead capture, res
 
 **Evaluation outcome:** an inspectable local sales workflow and a concrete list of rules and connections needed for the buyer's process. Review actors are simulated and deliveries remain local.
 
-[Commercial brief and evaluation](COMMERCIAL-BRIEF.md) · [Choose another solution](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.md)
+[Commercial brief and evaluation](COMMERCIAL-BRIEF.md) · [Choose another solution](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
 ### How many proposals still need attention?
 
@@ -103,7 +103,7 @@ For implementation and licensing discussions, contact [Emanuel Gonzalez Michea](
 
 ## Author and credentials
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" alt="AWS Certified Developer – Associate"></a>
 <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" alt="CompTIA Security+ ce"></a>

@@ -1,4 +1,4 @@
-![AWS AI Business Automation](assets/banner.svg)
+![AWS AI Business Automation](assets/banner.png)
 
 # AWS AI Business Automation Platform
 
@@ -20,7 +20,7 @@ Para equipos comerciales y consultores que necesitan comprobar cómo se captura 
 
 **Resultado de una evaluación:** un flujo comercial local inspeccionable y una lista concreta de reglas y conexiones necesarias para el proceso del comprador. Los actores de revisión son simulados y los envíos no salen del entorno local.
 
-[Ficha comercial y evaluación](COMMERCIAL-BRIEF.es.md) · [Elegir otra solución](https://github.com/emanuelgm1998-byte/emanuelgm1998-byte/blob/main/SOLUTIONS.es.md)
+[Ficha comercial y evaluación](COMMERCIAL-BRIEF.es.md) · [Elegir otra solución](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
 ### ¿Cuántas propuestas requieren atención?
 
@@ -107,7 +107,7 @@ Para definir una implementación, contacta a **Emanuel Gonzalez Michea** e indic
 
 ## Autor y credenciales
 
-**Emanuel Gonzalez Michea** · [GitHub](https://github.com/emanuelgm1998-byte)
+**Emanuel Gonzalez Michea** · [GitHub](https://github.com/griffin-it-consulting)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" width="126" alt="AWS Certified Developer – Associate"></a>
 <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" width="126" alt="CompTIA Security+ ce"></a>
