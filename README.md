@@ -132,7 +132,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 [Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 0.2.0 (pre-release)](https://github.com/griffin-it-consulting/aws-ai-business-automation/releases/tag/v0.2.0-preview)
 
-**License.** All rights reserved. The code is published for inspection. Commercial use and redistribution require an agreement with the owner. [License status](LICENSE.md)
+**License.** [Evaluation only](LICENSE.md). You may read the code and try it in order to evaluate it. Commercial use, production use and redistribution require a written agreement with the author. This is not an open source license.
 
 ## Author
 

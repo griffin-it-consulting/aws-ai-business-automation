@@ -132,7 +132,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 [Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre](PRODUCT.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 0.2.0 (preliminar)](https://github.com/griffin-it-consulting/aws-ai-business-automation/releases/tag/v0.2.0-preview)
 
-**Licencia.** Derechos reservados. El código se publica para revisarlo. El uso comercial y la redistribución requieren un acuerdo con el propietario. [Estado de la licencia](LICENSE.md)
+**Licencia.** [Solo evaluación](LICENSE.md). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
 
 ## Autor
 
