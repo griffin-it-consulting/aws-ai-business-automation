@@ -105,7 +105,7 @@ Cada paso se guarda en una base de datos SQLite en tu computador. La aprobación
 
 **Esto es una demostración con datos ficticios.** Los contactos, mensajes y revisores son ejemplos. No provienen de un cliente y este repositorio no presenta ventas ni resultados obtenidos.
 
-**Qué se validó.** El [24 de diciembre de 2026](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51613913068), GitHub Actions aprobó 21 pruebas de Python, la demostración y el empaquetado, en Linux y Windows. Las mismas comprobaciones se ejecutan en cada cambio.
+**Qué se validó.** El 25 de diciembre de 2026, GitHub Actions aprobó [21 pruebas de Python, la demostración y los dos instaladores](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51781879304), en Linux y Windows. El [análisis de seguridad](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51781879286) no encontró secretos. Las mismas comprobaciones se ejecutan en cada cambio.
 
 **Qué no incluye**
 
@@ -118,8 +118,7 @@ Cada integración real requiere desarrollo y pruebas aparte.
 **Otros límites**
 
 - Los nombres de revisores son simulados. Quien puede editar la base de datos puede saltarse los controles.
-- El instalador `install.sh` no se ha probado en Linux. La demostración no lo necesita.
-- Las comprobaciones automáticas no incluyen analizadores de seguridad.
+- El análisis automático busca secretos y errores de código. No es una auditoría de seguridad.
 
 **Costos y seguridad.** La demostración no genera cargos de AWS ni de modelos. Una versión conectada sí tendría [costos de proveedores](COST-ESTIMATION.md). Los datos se guardan sin cifrar y el informe detallado incluye los datos de contacto: usa solo datos ficticios. No garantiza más ventas ni ahorro de trabajo. [Seguridad](SECURITY.md) · [Privacidad](PRIVACY.md)
 

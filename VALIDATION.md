@@ -8,7 +8,7 @@ The demo ran twice against the same database. Both runs reported one contact and
 
 An initial SQL placeholder-count error was corrected before rerunning the suite successfully.
 
-Terraform, cloud integrations, React, external identity and security scanners are pending implementation or validation. Linux-native installation is untested. Reviewer separation is simulated locally.
+Terraform, cloud integrations, React and external identity are pending implementation. Reviewer separation is simulated locally.
 
 ## Distribution acceptance
 
@@ -20,6 +20,11 @@ All 18 tests passed on Windows/Python 3.10. Eight new workflow checks cover pers
 
 The 0.2.0 source ZIP was extracted into a fresh temporary directory. Every manifest entry matched. All 18 tests passed there. Clean and repeated Windows installation succeeded. The extracted CLI completed configure, validate, run, approval, resume and replay. Equivalent package builds matched SHA-256.
 
+## Hosted checks — 2026-12-25
+
+- [Checks](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51781879304) on Linux and Windows: 21 Python tests, the demo, the overview and source packaging passed. `install.sh` and `install.ps1` each completed twice on a clean runner.
+- [Security](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51781879286): Gitleaks, actionlint and Ruff reported no findings. The project has no external dependencies to audit.
+
 ## Hosted checks — 2026-12-24
 
 [GitHub Actions run](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51613913068) on Linux and Windows: 21 Python tests, the demo, the overview and source packaging passed.
@@ -30,4 +35,3 @@ The 0.2.0 source ZIP was extracted into a fresh temporary directory. Every manif
 - External CRM, WhatsApp, email, calendar and n8n adapters.
 - Web application, API, sign-in and separation between customers. Reviewer names are simulated.
 - General workflow branching, retry policies and YAML configuration.
-- Security scanners in the automated checks.

@@ -105,7 +105,7 @@ Each step is saved in a SQLite database on your computer. The approval is tied t
 
 **This is a demonstration with fictitious data.** The contacts, messages and reviewers are examples. They do not come from a client, and this repository reports no sales or achieved results.
 
-**What was checked.** On [24 December 2026](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51613913068), GitHub Actions passed 21 Python tests, the demonstration and packaging, on Linux and Windows. The same checks run on every change.
+**What was checked.** On 25 December 2026, GitHub Actions passed [21 Python tests, the demonstration and both installers](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51781879304), on Linux and Windows. The [security scan](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51781879286) found no secrets. The same checks run on every change.
 
 **What it does not include**
 
@@ -118,8 +118,7 @@ Each real integration needs its own development and testing.
 **Other limits**
 
 - Reviewer names are simulated. Anyone who can edit the database can bypass the controls.
-- The `install.sh` installer has not been tested on Linux. The demonstration does not need it.
-- The automated checks do not include security scanners.
+- The automated scan looks for secrets and code errors. It is not a security audit.
 
 **Costs and safety.** The demonstration creates no AWS or model charges. A connected version would have [provider costs](COST-ESTIMATION.md). Data is stored unencrypted and the detailed report includes contact data: use only fictitious data. It does not guarantee more sales or less work. [Security](SECURITY.md) · [Privacy](PRIVACY.md)
 
