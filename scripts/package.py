@@ -1,7 +1,7 @@
 """Build a deterministic source archive from explicitly allowed source paths."""
 import hashlib
-from pathlib import Path
 import zipfile
+from pathlib import Path
 
 root = Path(__file__).resolve().parents[1]
 allowed = {"automation_platform", "tests", "scripts", "assets", "architecture", "docs", "commercial", "config", "examples"}

@@ -10,7 +10,7 @@ python scripts/package.py
 
 Open `.local/report.html` in a browser. The command completes without starting a server. The JSON report is `.local/report.json`. Repeat the demo to verify replay handling.
 
-Windows installation uses `powershell -File scripts/install.ps1`. Bash uses `bash scripts/install.sh`. Both create a workspace-local virtual environment. Linux-native installation remains untested.
+Windows installation uses `powershell -File scripts/install.ps1`. Bash uses `bash scripts/install.sh`. Both create a workspace-local virtual environment. GitHub Actions tests both installers on every change.
 
 ## Supplied synthetic input
 

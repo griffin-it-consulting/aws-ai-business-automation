@@ -18,13 +18,9 @@ flowchart LR
     G -.-> K
 ```
 
-## Target AWS ownership
+## Requirements for a cloud version
 
-The full specification is in [the target directive](../docs/TARGET-DIRECTIVE.md). The eight planned Terraform stacks are Bootstrap, Security Foundation, Business Data, Integration Gateway, Workflow Automation, AI Intelligence, Business Command Center and Governance. Terraform implementation remains pending.
-
-Resolve the Cognito/gateway dependency by giving shared authentication a foundation ownership contract. Keep frontend delivery independent of API route creation. Shared KMS ownership belongs to Foundation. Data owns durable workflow and approval storage. Workflow adapters consume gateway events and data outputs. AI is optional. Governance consumes exported metrics and resource identifiers. Each stack must document its inputs and outputs before implementation.
-
-For future cloud execution use Standard Step Functions for approval callbacks. Event and action idempotency must be implemented at adapter boundaries. Local transactions validate only the local simulator. External delivery needs provider idempotency or reconciliation after ambiguous failures.
+No AWS infrastructure is included. A cloud version would need an approval callback that can wait for a person, for example Standard Step Functions, and event and action idempotency at each adapter. Local transactions validate only the local simulator. External delivery needs provider idempotency or reconciliation after ambiguous failures.
 
 ## Trust boundaries
 

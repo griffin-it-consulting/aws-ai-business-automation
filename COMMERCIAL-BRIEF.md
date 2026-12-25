@@ -1,38 +1,46 @@
-# AI Business Automation — commercial brief
+# AWS AI Business Automation — proposed pilot
 
-[Español](COMMERCIAL-BRIEF.es.md) · [Technical documentation](README.md) · [Solution selector](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
+[Español](COMMERCIAL-BRIEF.es.md) · [See the demonstration](README.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md)
 
-## When this is the right starting point
+For sales teams that want to reply faster without sending repeated messages or messages without permission.
 
-A sales operations team or consultant needs to evaluate lead intake, response review and follow-up evidence before choosing external integrations. Published version 0.2.0 provides a local Sales Kit: Python CLI, SQLite CRM, fixed response templates, human review with simulated actors, durable workflow execution and HTML/JSON reports.
+## What the pilot helps you decide
 
-The name describes the platform direction. This preview does not call an AI model, send real messages or connect an external CRM. The other four kits and cloud platform are not part of the published functional delivery.
+**What rules must a reply meet before it goes out?**
 
-## A focused workflow evaluation
+1. We choose one incoming channel and one type of reply.
+2. We agree on who approves, how long an approval lasts and what happens if consent is withdrawn.
+3. We test the flow with fictional contacts, including the cases that must be blocked.
+4. We write down which connections your systems would need.
 
-Use a synthetic lead and the published [workflow guide](docs/WORKFLOWS.md). Agree the qualifying intents, consent rule, approval owner and approval lifetime before running the scenario.
+## What you receive
 
-| Review activity | Evidence available locally |
+| Deliverable | It is complete when |
 | --- | --- |
-| Capture a lead and prepare a response | Persisted contact, event and payload-bound proposal |
-| Run until a reviewer acts | A durable waiting state and proposal identifier |
-| Approve with a distinct local actor and resume | One simulated delivery and a follow-up record |
-| Repeat the same execution | No duplicate delivery; original workflow and input remain bound |
-| Try rejected, expired or altered content | Blocked delivery covered by the acceptance tests |
-| Export the result | HTML/JSON records for the evaluation discussion |
+| Agreed flow | Each step has an owner and a rule |
+| Tested examples | Repeated, expired or non-consented deliveries are blocked |
+| List of connections | It names the missing systems, who manages them and the costs to review |
 
-Review names are test actors, not authenticated organizational identities. Production separation of duties requires an identity and authorization implementation.
+These are proposed deliverables. Final scope, price and dates are agreed in writing before work starts.
 
-## Acceptance and next implementation scope
+## What I need from you
 
-The recorded evidence comprises eighteen local acceptance tests; see [validation](VALIDATION.md). A local pilot should produce an agreed sales process, sample inputs, decision records and a list of integration gaps.
+- A description of how you reply today.
+- The CRM or channel you use.
+- The person who approves replies.
 
-For a real channel or CRM, agree consent handling, credential ownership, provider contracts, identity, delivery reconciliation and failure recovery. Those integrations need separate implementation and acceptance; local simulation does not prove provider delivery or customer conversion.
+Do not send passwords, access keys or customer data. You keep control of your accounts and authorize every change.
 
-## Commercial scope
+## What is tested and what is not
 
-Define one lead source, one response scenario and the evidence required before widening the engagement. Licensing, implementation, provider charges and support are separate terms; see [license status](LICENSE.md). No sales uplift, labor savings or SLA is guaranteed by this preview.
+The flow works locally with fictional contacts, and 21 Python tests pass in GitHub Actions on Linux and Windows. **Today it does not use artificial intelligence or AWS, and it does not send real messages.** [Validation record](VALIDATION.md)
 
-## Discuss a scoped pilot
+## What is not included
 
-[Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) with the lead source, review process, intended CRM/channel and success criteria. Use synthetic examples and keep customer data and credentials out of public channels.
+Connecting WhatsApp, email or a CRM, and using artificial intelligence models. Each one needs separate development and testing. The pilot does not promise more sales.
+
+The pilot does not guarantee savings or compliance with a standard, and it does not include ongoing support or a service-level agreement (SLA). Charges from AWS and other providers belong to the account owner. Commercial use of the code requires a separate agreement.
+
+## Next step
+
+[Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and include where your inquiries arrive, who answers them and which CRM or channel you use.
