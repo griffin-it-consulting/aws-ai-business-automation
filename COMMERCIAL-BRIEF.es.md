@@ -1,38 +1,46 @@
-# AI Business Automation — ficha comercial
+# AWS AI Business Automation — piloto propuesto
 
-[English](COMMERCIAL-BRIEF.md) · [Documentación técnica](README.es.md) · [Selector de soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+[English](COMMERCIAL-BRIEF.md) · [Ver la demostración](README.es.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
 
-## Cuándo conviene empezar aquí
+Para equipos comerciales que quieren responder más rápido sin enviar mensajes repetidos o sin permiso.
 
-Un equipo comercial o consultor necesita evaluar la entrada de prospectos, revisión de respuestas y evidencia de seguimiento antes de elegir integraciones externas. La versión publicada 0.2.0 ofrece un Sales Kit local: CLI Python, CRM SQLite, plantillas de respuesta, revisión con actores simulados, workflows persistentes y reportes HTML/JSON.
+## Qué decides con el piloto
 
-El nombre expresa la dirección de la plataforma. Esta vista previa no invoca modelos de IA, envía mensajes reales ni conecta un CRM externo. Los otros cuatro kits y la plataforma cloud no forman parte de la entrega funcional publicada.
+**¿Qué reglas debe cumplir una respuesta antes de salir?**
 
-## Una evaluación de flujo acotada
+1. Elegimos un canal de entrada y un tipo de respuesta.
+2. Acordamos quién aprueba, cuánto dura la aprobación y qué pasa si se retira el consentimiento.
+3. Probamos el flujo con contactos ficticios, incluidos los casos que deben bloquearse.
+4. Anotamos qué conexiones harían falta con tus sistemas.
 
-Utiliza un prospecto sintético y la [guía de workflows](docs/WORKFLOWS.md). Acuerda intenciones de calificación, regla de consentimiento, responsable de revisión y vigencia de aprobación antes de ejecutar el escenario.
+## Qué recibes
 
-| Actividad de revisión | Evidencia disponible localmente |
+| Entregable | Está completo cuando |
 | --- | --- |
-| Capturar un prospecto y preparar una respuesta | Contacto, evento y propuesta ligada a su contenido |
-| Ejecutar hasta la intervención del revisor | Estado de espera persistente e identificador de propuesta |
-| Aprobar con otro actor local y reanudar | Una entrega simulada y un registro de seguimiento |
-| Repetir la misma ejecución | Sin duplicar la entrega; workflow y entrada originales vinculados |
-| Probar rechazo, vencimiento o contenido alterado | Bloqueo de entrega cubierto por pruebas de aceptación |
-| Exportar el resultado | Registros HTML/JSON para revisar la evaluación |
+| Flujo acordado | Cada paso tiene un responsable y una regla |
+| Ejemplos probados | Los envíos repetidos, vencidos o sin consentimiento se bloquean |
+| Lista de conexiones | Indica qué sistemas faltan, quién los administra y sus costos por revisar |
 
-Los nombres de revisión son actores de prueba, no identidades organizacionales autenticadas. La separación de funciones en producción requiere identidad y autorización implementadas.
+Son entregables propuestos. El alcance final, el precio y los plazos se acuerdan por escrito antes de empezar.
 
-## Aceptación y siguiente alcance
+## Qué necesito de ti
 
-La evidencia registrada comprende 21 pruebas automáticas; revisa la [validación](VALIDATION.md). Un piloto local debe producir un proceso comercial acordado, entradas de ejemplo, registros de decisiones y una lista de brechas de integración.
+- Una descripción de cómo responden hoy.
+- El CRM o canal que usan.
+- La persona que aprueba las respuestas.
 
-Para un canal o CRM real, acuerda consentimiento, propiedad de credenciales, contratos del proveedor, identidad, conciliación de entregas y recuperación de fallos. Estas integraciones requieren implementación y aceptación separadas; la simulación no demuestra entrega por el proveedor ni conversión de clientes.
+No envíes contraseñas, claves de acceso ni datos de clientes. Tú conservas el control de tus cuentas y autorizas cada cambio.
 
-## Alcance comercial
+## Qué está probado y qué no
 
-Define una fuente de prospectos, un escenario de respuesta y su evidencia antes de ampliar el servicio. Licencia, implementación, cargos de proveedores y soporte se acuerdan por separado; consulta el [estado de licencia](LICENSE.md). Esta vista previa no garantiza aumento de ventas, ahorro laboral ni SLA.
+El flujo funciona en local con contactos ficticios, y 21 pruebas de Python pasan en GitHub Actions, en Linux y Windows. **Hoy no usa inteligencia artificial ni AWS, y no envía mensajes reales.** [Registro de validación](VALIDATION.md)
 
-## Definir un piloto
+## Qué queda fuera
 
-[Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) con la fuente de prospectos, proceso de revisión, CRM/canal deseado y criterios de éxito. Usa ejemplos sintéticos y evita datos de clientes o credenciales en canales públicos.
+La conexión con WhatsApp, correo o un CRM, y el uso de modelos de inteligencia artificial. Cada una requiere desarrollo y pruebas aparte. El piloto no promete más ventas.
+
+El piloto no garantiza ahorros ni el cumplimiento de una norma, y no incluye soporte continuo ni un acuerdo de nivel de servicio (SLA). Los cargos de AWS y de otros proveedores son del dueño de la cuenta. El uso comercial del código requiere un acuerdo aparte.
+
+## Siguiente paso
+
+[Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica por dónde llegan tus consultas, quién las responde y qué CRM o canal usas.

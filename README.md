@@ -127,7 +127,7 @@ Each real integration needs its own development and testing.
 
 ## Contact
 
-**Next step: a review of your sales process.** It can start with one incoming channel and one type of reply. The result can be an agreed workflow, tested examples and a list of the connections you would need. [Contact Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say where your enquiries come from, who answers them and which CRM or channel you use. Do not send customer data.
+**Next step: a review of your sales process.** It can start with one incoming channel and one type of reply. The result can be an agreed workflow, tested examples and a list of the connections you would need. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say where your enquiries come from, who answers them and which CRM or channel you use. Do not send customer data.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 

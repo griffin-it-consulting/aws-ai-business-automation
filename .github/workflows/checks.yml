@@ -27,3 +27,13 @@ jobs:
       - run: python -m automation_platform demo
       - run: python -m automation_platform overview
       - run: python scripts/package.py
+      - name: Linux installer, twice
+        if: runner.os == 'Linux'
+        run: |
+          bash scripts/install.sh
+          bash scripts/install.sh
+      - name: Windows installer, twice
+        if: runner.os == 'Windows'
+        run: |
+          ./scripts/install.ps1
+          ./scripts/install.ps1

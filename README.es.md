@@ -127,7 +127,7 @@ Cada integración real requiere desarrollo y pruebas aparte.
 
 ## Contacto
 
-**Siguiente paso: una revisión de tu proceso de ventas.** Puede empezar con un canal de entrada y un tipo de respuesta. El resultado puede ser un flujo acordado, ejemplos probados y una lista de las conexiones que harían falta. [Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica por dónde llegan tus consultas, quién las responde y qué CRM o canal usas. No envíes datos de clientes.
+**Siguiente paso: una revisión de tu proceso de ventas.** Puede empezar con un canal de entrada y un tipo de respuesta. El resultado puede ser un flujo acordado, ejemplos probados y una lista de las conexiones que harían falta. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica por dónde llegan tus consultas, quién las responde y qué CRM o canal usas. No envíes datos de clientes.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
