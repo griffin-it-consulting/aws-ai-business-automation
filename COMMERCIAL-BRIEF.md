@@ -25,7 +25,7 @@ Review names are test actors, not authenticated organizational identities. Produ
 
 ## Acceptance and next implementation scope
 
-The recorded evidence comprises eighteen local acceptance tests; see [validation](VALIDATION.md). A local pilot should produce an agreed sales process, sample inputs, decision records and a list of integration gaps.
+The recorded evidence comprises 21 automated tests; see [validation](VALIDATION.md). A local pilot should produce an agreed sales process, sample inputs, decision records and a list of integration gaps.
 
 For a real channel or CRM, agree consent handling, credential ownership, provider contracts, identity, delivery reconciliation and failure recovery. Those integrations need separate implementation and acceptance; local simulation does not prove provider delivery or customer conversion.
 

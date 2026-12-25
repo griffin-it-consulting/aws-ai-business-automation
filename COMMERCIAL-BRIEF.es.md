@@ -25,7 +25,7 @@ Los nombres de revisión son actores de prueba, no identidades organizacionales 
 
 ## Aceptación y siguiente alcance
 
-La evidencia registrada comprende dieciocho pruebas locales de aceptación; revisa la [validación](VALIDATION.md). Un piloto local debe producir un proceso comercial acordado, entradas de ejemplo, registros de decisiones y una lista de brechas de integración.
+La evidencia registrada comprende 21 pruebas automáticas; revisa la [validación](VALIDATION.md). Un piloto local debe producir un proceso comercial acordado, entradas de ejemplo, registros de decisiones y una lista de brechas de integración.
 
 Para un canal o CRM real, acuerda consentimiento, propiedad de credenciales, contratos del proveedor, identidad, conciliación de entregas y recuperación de fallos. Estas integraciones requieren implementación y aceptación separadas; la simulación no demuestra entrega por el proveedor ni conversión de clientes.
 

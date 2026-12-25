@@ -4,120 +4,138 @@
 
 # AWS AI Business Automation Platform
 
-**Revisa aprobaciones y consentimiento antes de conectar un CRM o enviar mensajes.**
+**Define quién aprueba cada respuesta a un cliente potencial, y evita mensajes repetidos, antes de conectar tu CRM.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
-Serie de arquitectura AWS 07/07 &nbsp;·&nbsp; Arquitectura V2 &nbsp;·&nbsp; Vista previa de ingeniería 0.2.0 &nbsp;·&nbsp; Objetivo 1.0.0 &nbsp;·&nbsp; [English](README.md)
-
-[Arquitectura](#arquitectura) &nbsp;·&nbsp; [Inicio rápido](#inicio-rápido) &nbsp;·&nbsp; [Validación](#validación) &nbsp;·&nbsp; [Consultas comerciales](#distribución-y-consultas-comerciales)
+[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
-Base local para evaluar captación de leads, preparación de respuestas, revisión humana y entrega simulada. Esta primera edición conserva el historial y permite repetir escenarios comerciales con resultados inspeccionables.
+## El problema
 
-![Reporte generado con datos sintéticos locales](assets/sales-report.png)
+Quieres responder más rápido a quienes preguntan por tus servicios. Antes de conectar un CRM o enviar mensajes automáticos, alguien tiene que decidir:
 
-<div align="center"><sub>Reporte local con datos sintéticos.</sub></div>
+- ¿Quién revisa la respuesta antes de que salga?
+- ¿Qué pasa si la misma consulta llega dos veces?
+- ¿Se puede escribir a alguien que retiró su consentimiento?
+- ¿Cómo se sabe después quién aprobó qué?
 
-## Inicio rápido
+Automatizar sin estas reglas puede terminar en mensajes repetidos o en respuestas que nadie revisó.
 
-Usa Python 3.10 o posterior desde la raíz del proyecto.
+## Qué entrega esta demostración
 
-```bash
-python -m automation_platform demo
-```
+Es un flujo de ventas completo que funciona en tu computador, con contactos ficticios y envíos simulados. Sirve para acordar las reglas antes de conectar sistemas reales.
 
-Abre `.local/report.html`. Al repetir la demostración se conservan un contacto y un envío simulado. Los datos son sintéticos y las respuestas usan plantillas deterministas. Los revisores locales representan actores de prueba.
+**No usa inteligencia artificial ni AWS.** El nombre del proyecto describe hacia dónde podría crecer. Hoy las respuestas salen de plantillas fijas.
 
-Windows dispone de `scripts/install.ps1` y Bash de `scripts/install.sh`. El instalador crea un entorno virtual local. El instalador Linux está pendiente de prueba.
-
-[Instalación y CLI](QUICKSTART.md) · [Guía de demostración](commercial/DEMO-GUIDE.md)
-
-## Valor para el negocio
-
-Para equipos comerciales y consultores que necesitan comprobar cómo se captura un prospecto, quién revisa la respuesta y qué evidencia queda antes de integrar un CRM o canal real.
-
-| Decisión a evaluar | Evidencia disponible en v0.2.0 |
+| Pregunta | Qué puedes revisar |
 | --- | --- |
-| ¿Qué ocurre al repetir un evento? | Un contacto persistente y una entrega simulada por propuesta |
-| ¿Qué autoriza una respuesta? | Propuesta ligada a contenido, vencimiento, consentimiento y revisor local distinto |
-| ¿Se puede continuar después de revisar? | Ejecución persistente con pausa, reanudación y exportación HTML/JSON |
+| ¿Quién aprueba? | Una pausa que espera a un segundo revisor antes de enviar |
+| ¿Y si llega repetida? | La misma consulta no crea otro contacto ni otro envío |
+| ¿Y si cambia algo? | El envío se bloquea si cambia el texto, vence la aprobación o se retira el consentimiento |
+| ¿Qué queda pendiente? | Un resumen de propuestas, sin nombres ni correos |
+| ¿Qué queda registrado? | Un informe en HTML y JSON con el historial |
 
-**Resultado de una evaluación:** un flujo comercial local inspeccionable y una lista concreta de reglas y conexiones necesarias para el proceso del comprador. Los actores de revisión son simulados y los envíos no salen del entorno local.
+![Informe local con datos ficticios](assets/sales-report.png)
 
-[Ficha comercial y evaluación](COMMERCIAL-BRIEF.es.md) · [Elegir otra solución](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md)
+<div align="center"><sub>Informe de la demostración, con datos ficticios.</sub></div>
 
-### ¿Cuántas propuestas requieren atención?
+## Pruébala
 
-El resumen local cuenta propuestas pendientes, aprobadas, vencidas, sin consentimiento, rechazadas y con entrega simulada. Omite nombres, correos y mensajes. Una base nueva devuelve ceros. Los informes detallados se generan por separado y contienen datos de contacto.
+Todo esto se ejecuta en tu computador. Necesitas Git y Python 3.10 o posterior, sin instalar nada más. No hace falta una cuenta de AWS y no se envía ningún mensaje.
 
-**Prueba local** · Python 3.10+ · [Código](automation_platform/engine.py) · [Pruebas](tests/test_overview.py)
+**Windows (PowerShell)**
 
-```sh
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
+cd aws-ai-business-automation
+python -m automation_platform demo
+python -m automation_platform demo
 python -m automation_platform overview
 ```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
+cd aws-ai-business-automation
+python3 -m automation_platform demo
+python3 -m automation_platform demo
+python3 -m automation_platform overview
+```
+
+La demostración se ejecuta dos veces a propósito: el resultado sigue siendo **un contacto y un envío simulado**. Abre `.local/report.html` para ver el informe.
+
+Para ver la pausa, sigue la [guía de flujos](docs/WORKFLOWS.md) (en inglés). El proceso se detiene en `waiting_approval` hasta que otra persona aprueba, y después continúa donde quedó.
+
+[Todos los comandos](QUICKSTART.md) · [Guía para mostrarla](commercial/DEMO-GUIDE.md)
 
 ## Arquitectura
 
 ```mermaid
 flowchart LR
-    Lead --> Validación --> CRM --> Propuesta --> Aprobación
-    Aprobación --> EntregaSimulada --> Seguimiento --> Reporte
-    CRM --- SQLite
+    Consulta --> Validación --> Contactos --> Propuesta --> Aprobación
+    Aprobación --> EnvíoSimulado[Envío simulado] --> Seguimiento --> Informe
+    Contactos --- SQLite
     Aprobación --- SQLite
 ```
 
-[Arquitectura y límites de confianza](architecture/README.md) · [Diagrama editable](architecture/local-sales.mmd)
+Cada paso se guarda en una base de datos SQLite en tu computador. La aprobación queda unida al texto exacto que se revisó y vuelve a comprobarse justo antes del envío.
 
-## Reporte local
+[Arquitectura y límites de confianza](architecture/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md)
 
-La captura corresponde al reporte propio del proyecto ejecutado localmente.
+<details>
+<summary><b>Detalles técnicos</b></summary>
 
-## Entrega actual
+- **Motor.** Python, sin dependencias externas ni conexiones de red.
+- **Flujo.** Contrato JSON con intenciones de calificación y vigencia de la aprobación configurables. El orden de los pasos es fijo.
+- **Control.** Hash del contenido, vencimiento, revisor distinto del solicitante y consentimiento vigente.
+- **Integraciones.** Ninguna conectada. [Estado de cada una](INTEGRATION-COMPATIBILITY.md)
 
-| Componente | Estado |
+| Carpeta | Contenido |
 | --- | --- |
-| Sales Kit local | CLI Python y flujo persistente SQLite implementados |
-| Aprobación | Hash, vencimiento, revisor local independiente y consentimiento |
-| Reportes | HTML y JSON generados desde la ejecución |
-| Otros cuatro kits | Pendientes |
-| React y FastAPI | Pendientes |
-| Ocho stacks Terraform | Pendientes |
-| WhatsApp, CRM externo, n8n y proveedores IA | Pendientes |
+| [automation_platform](automation_platform/) | Motor, flujo e informes |
+| [config](config/) / [examples](examples/) | Configuración y consulta de ejemplo |
+| [tests](tests/) | Pruebas de repetición, aprobación, vencimiento y consentimiento |
 
-La [directiva completa](docs/TARGET-DIRECTIVE.md) define el objetivo de la plataforma. Esta entrega implementa el primer flujo local.
+</details>
 
-## Workflows configurables
+## Alcance
 
-La versión 0.2.0 incorpora contratos JSON versionados, reglas de calificación, vigencia de aprobaciones y pausa/reanudación persistentes. Ejecuta `python -m automation_platform configure`, valida la configuración y reanuda la misma ejecución después de aprobarla. [Guía de workflows](docs/WORKFLOWS.md) · [Ejemplo](config/sales-workflow.json)
+**Esto es una demostración con datos ficticios.** Los contactos, mensajes y revisores son ejemplos. No provienen de un cliente y este repositorio no presenta ventas ni resultados obtenidos.
 
-## Validación
+**Qué se validó.** El [24 de diciembre de 2026](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51613913068), GitHub Actions aprobó 21 pruebas de Python, la demostración y el empaquetado, en Linux y Windows. Las mismas comprobaciones se ejecutan en cada cambio.
 
-**En cada cambio:** GitHub Actions ejecuta 21 pruebas Python, la demo local y el empaquetado en Linux y Windows. [Ver los resultados](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
+**Qué no incluye**
 
-Dieciocho pruebas locales comprueban repetición tras reinicio, concurrencia, expiración, rechazo, cambios de contenido, consentimiento y validación de entradas.
+- Modelos de inteligencia artificial, infraestructura de AWS ni código Terraform.
+- Conexión con un CRM, WhatsApp, correo, calendario o n8n.
+- Aplicación web, inicio de sesión ni separación entre empresas.
 
-```bash
-python -m unittest discover -s tests -v
-python scripts/package.py
-```
+Cada integración real requiere desarrollo y pruebas aparte.
 
-[Resultados registrados](VALIDATION.md) · [Informe de ingeniería](FINAL-ENGINEERING-REPORT.md)
+**Otros límites**
 
-## Código y seguridad
+- Los nombres de revisores son simulados. Quien puede editar la base de datos puede saltarse los controles.
+- El instalador `install.sh` no se ha probado en Linux. La demostración no lo necesita.
+- Las comprobaciones automáticas no incluyen analizadores de seguridad.
 
-[Motor Python](automation_platform/) · [Pruebas](tests/) · [Seguridad](SECURITY.md) · [Privacidad](PRIVACY.md) · [Costos](COST-ESTIMATION.md) · [Integraciones](INTEGRATION-COMPATIBILITY.md)
+**Costos y seguridad.** La demostración no genera cargos de AWS ni de modelos. Una versión conectada sí tendría [costos de proveedores](COST-ESTIMATION.md). Los datos se guardan sin cifrar y el informe detallado incluye los datos de contacto: usa solo datos ficticios. No garantiza más ventas ni ahorro de trabajo. [Seguridad](SECURITY.md) · [Privacidad](PRIVACY.md)
 
-## Distribución y consultas comerciales
+[Registro completo de validación](VALIDATION.md)
 
-El paquete incluye código del Sales Kit, pruebas, instalación, documentación, arquitectura y verificaciones SHA-256. La plataforma completa continúa en desarrollo. Licencia, implementación, soporte y costos externos requieren acuerdos específicos.
+## Contacto
 
-Para definir una implementación, contacta a **Emanuel Gonzalez Michea** e indica el proceso deseado, los sistemas del cliente y sus criterios de aceptación. [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Siguiente paso: una revisión de tu proceso de ventas.** Puede empezar con un canal de entrada y un tipo de respuesta. El resultado puede ser un flujo acordado, ejemplos probados y una lista de las conexiones que harían falta. [Contacta a Emanuel Gonzalez Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica por dónde llegan tus consultas, quién las responde y qué CRM o canal usas. No envíes datos de clientes.
 
-[Alcance del producto](PRODUCT.md) · [Hoja de ruta](COMMERCIAL-ROADMAP.md) · [Licencia](LICENSE.md)
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
-## Autor y credenciales
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre](PRODUCT.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 0.2.0 (preliminar)](https://github.com/griffin-it-consulting/aws-ai-business-automation/releases/tag/v0.2.0-preview)
+
+**Licencia.** Derechos reservados. El código se publica para revisarlo. El uso comercial y la redistribución requieren un acuerdo con el propietario. [Estado de la licencia](LICENSE.md)
+
+## Autor
 
 **Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
 
@@ -125,6 +143,6 @@ Para definir una implementación, contacta a **Emanuel Gonzalez Michea** e indic
 
 <div align="center">
 
-← [06 Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md) &nbsp;·&nbsp; [Toda la serie](https://github.com/griffin-it-consulting#serie-de-arquitectura-aws)
+Más demostraciones: [Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md) &nbsp;·&nbsp; [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
 
 </div>

@@ -19,3 +19,15 @@ Two equivalent ZIP builds produced matching SHA-256 hashes. After extraction int
 All 18 tests passed on Windows/Python 3.10. Eight new workflow checks cover persistent approval resumption after restart, run/input binding, denial, altered payloads, configurable qualification, restricted actions, transaction rollback and configuration independence. The ten original 0.1.0 acceptance tests also passed after savepoint integration.
 
 The 0.2.0 source ZIP was extracted into a fresh temporary directory. Every manifest entry matched. All 18 tests passed there. Clean and repeated Windows installation succeeded. The extracted CLI completed configure, validate, run, approval, resume and replay. Equivalent package builds matched SHA-256.
+
+## Hosted checks — 2026-12-24
+
+[GitHub Actions run](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51613913068) on Linux and Windows: 21 Python tests, the demo, the overview and source packaging passed.
+
+## Not implemented
+
+- AI models or agents, AWS infrastructure and any network connection.
+- External CRM, WhatsApp, email, calendar and n8n adapters.
+- Web application, API, sign-in and separation between customers. Reviewer names are simulated.
+- General workflow branching, retry policies and YAML configuration.
+- Security scanners in the automated checks.
