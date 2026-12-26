@@ -101,6 +101,40 @@ Each step is saved in a SQLite database on your computer. The approval is tied t
 
 </details>
 
+## Tested locally
+
+On 26 December 2026 the published version was downloaded and run on a Windows computer, with fictitious data.
+
+| What was tested | Result |
+| --- | --- |
+| Before approval | The process stops in `waiting_approval` with no deliveries |
+| After approval | It completes with one simulated delivery |
+| The same request repeated | Still one contact and one simulated delivery |
+| Automated tests | 21 passed |
+
+**This is not evidence of AWS or artificial intelligence: this version uses neither.** No real message was sent.
+
+![The process waits for approval, then completes with a single simulated delivery](assets/local-test/01-pausa-y-aprobacion.png)
+
+<div align="center"><sub>The process waits for approval, then completes with a single simulated delivery</sub></div>
+
+<details>
+<summary><b>More screenshots (3)</b></summary>
+
+![The demonstration run twice: one contact and one simulated delivery](assets/local-test/02-consulta-repetida.png)
+
+<div align="center"><sub>The demonstration run twice: one contact and one simulated delivery</sub></div>
+
+![The 21 tests](assets/local-test/03-pruebas.png)
+
+<div align="center"><sub>The 21 tests</sub></div>
+
+![Report opened in the browser, with fictitious data](assets/local-test/04-informe.png)
+
+<div align="center"><sub>Report opened in the browser, with fictitious data</sub></div>
+
+</details>
+
 ## Scope
 
 **This is a demonstration with fictitious data.** The contacts, messages and reviewers are examples. They do not come from a client, and this repository reports no sales or achieved results.

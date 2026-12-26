@@ -101,6 +101,40 @@ Cada paso se guarda en una base de datos SQLite en tu computador. La aprobación
 
 </details>
 
+## Probada en local
+
+El 26 de diciembre de 2026 la versión publicada se descargó y se ejecutó en un computador con Windows, con datos ficticios.
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Antes de aprobar | El proceso se detiene en `waiting_approval`, sin envíos |
+| Después de aprobar | Termina con un envío simulado |
+| La misma consulta repetida | Sigue habiendo un contacto y un envío simulado |
+| Pruebas automáticas | 21 aprobadas |
+
+**Esto no es evidencia de AWS ni de inteligencia artificial: esta versión no usa ninguna de las dos.** No se envió ningún mensaje real.
+
+![El proceso espera la aprobación y luego termina con un solo envío simulado](assets/local-test/01-pausa-y-aprobacion.png)
+
+<div align="center"><sub>El proceso espera la aprobación y luego termina con un solo envío simulado</sub></div>
+
+<details>
+<summary><b>Más pantallazos (3)</b></summary>
+
+![La demostración ejecutada dos veces: un contacto y un envío simulado](assets/local-test/02-consulta-repetida.png)
+
+<div align="center"><sub>La demostración ejecutada dos veces: un contacto y un envío simulado</sub></div>
+
+![Las 21 pruebas](assets/local-test/03-pruebas.png)
+
+<div align="center"><sub>Las 21 pruebas</sub></div>
+
+![Informe abierto en el navegador, con datos ficticios](assets/local-test/04-informe.png)
+
+<div align="center"><sub>Informe abierto en el navegador, con datos ficticios</sub></div>
+
+</details>
+
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** Los contactos, mensajes y revisores son ejemplos. No provienen de un cliente y este repositorio no presenta ventas ni resultados obtenidos.
