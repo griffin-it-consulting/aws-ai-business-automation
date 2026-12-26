@@ -20,6 +20,17 @@ All 18 tests passed on Windows/Python 3.10. Eight new workflow checks cover pers
 
 The 0.2.0 source ZIP was extracted into a fresh temporary directory. Every manifest entry matched. All 18 tests passed there. Clean and repeated Windows installation succeeded. The extracted CLI completed configure, validate, run, approval, resume and replay. Equivalent package builds matched SHA-256.
 
+## Local run with screenshots — 2026-12-26
+
+Commit `043333e` was cloned from GitHub and run on Windows with Python 3.10.11 and fictitious data. This is not evidence of AWS or artificial intelligence: this version uses neither. No real message was sent. [Screenshots](README.md#tested-locally)
+
+| What was tested | Result |
+| --- | --- |
+| Before approval | The process stops in `waiting_approval` with no deliveries |
+| After approval | It completes with one simulated delivery |
+| The same request repeated | Still one contact and one simulated delivery |
+| Automated tests | 21 passed |
+
 ## Hosted checks — 2026-12-25
 
 - [Checks](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51781879304) on Linux and Windows: 21 Python tests, the demo, the overview and source packaging passed. `install.sh` and `install.ps1` each completed twice on a clean runner.
