@@ -8,7 +8,7 @@
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
-[Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[Evidencia](#probada-en-local) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
 
 </div>
 
@@ -40,6 +40,34 @@ Es un flujo de ventas completo que funciona en tu computador, con contactos fict
 ![Informe local con datos ficticios](assets/sales-report.png)
 
 <div align="center"><sub>Informe de la demostración, con datos ficticios.</sub></div>
+
+## Probada en local
+
+**Dos ejecuciones, un solo envío simulado.** Al repetir la misma consulta, el registro conservó un contacto y una propuesta entregada. La prueba usó datos ficticios en Windows, sin AWS, modelos de IA ni envíos reales.
+
+26 dic 2026 · Windows · Python 3.10.11 · Código base [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
+
+![PowerShell muestra una entrega simulada después de cada ejecución y una sola propuesta en el resumen.](assets/local-test/02-consulta-repetida.png)
+
+[Ampliar captura](assets/local-test/02-consulta-repetida.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+<details>
+<summary><b>Resultados y capturas adicionales (3)</b></summary>
+
+| Qué se probó | Resultado |
+| --- | --- |
+| Antes de aprobar | El proceso se detiene en `waiting_approval`, sin envíos |
+| Después de aprobar | Termina con un envío simulado |
+| La misma consulta repetida | Sigue habiendo un contacto y un envío simulado |
+| Pruebas automáticas | 21 aprobadas |
+
+Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruébala](#pruébala).
+
+- [Pausa y aprobación del envío simulado](assets/local-test/01-pausa-y-aprobacion.png)
+- [Resultados de las pruebas automáticas](assets/local-test/03-pruebas.png)
+- [Informe abierto en el navegador, con datos ficticios](assets/local-test/04-informe.png)
+
+</details>
 
 ## Pruébala
 
@@ -101,40 +129,6 @@ Cada paso se guarda en una base de datos SQLite en tu computador. La aprobación
 
 </details>
 
-## Probada en local
-
-El 26 de diciembre de 2026 la versión publicada se descargó y se ejecutó en un computador con Windows, con datos ficticios.
-
-| Qué se probó | Resultado |
-| --- | --- |
-| Antes de aprobar | El proceso se detiene en `waiting_approval`, sin envíos |
-| Después de aprobar | Termina con un envío simulado |
-| La misma consulta repetida | Sigue habiendo un contacto y un envío simulado |
-| Pruebas automáticas | 21 aprobadas |
-
-**Esto no es evidencia de AWS ni de inteligencia artificial: esta versión no usa ninguna de las dos.** No se envió ningún mensaje real.
-
-![El proceso espera la aprobación y luego termina con un solo envío simulado](assets/local-test/01-pausa-y-aprobacion.png)
-
-<div align="center"><sub>El proceso espera la aprobación y luego termina con un solo envío simulado</sub></div>
-
-<details>
-<summary><b>Más pantallazos (3)</b></summary>
-
-![La demostración ejecutada dos veces: un contacto y un envío simulado](assets/local-test/02-consulta-repetida.png)
-
-<div align="center"><sub>La demostración ejecutada dos veces: un contacto y un envío simulado</sub></div>
-
-![Las 21 pruebas](assets/local-test/03-pruebas.png)
-
-<div align="center"><sub>Las 21 pruebas</sub></div>
-
-![Informe abierto en el navegador, con datos ficticios](assets/local-test/04-informe.png)
-
-<div align="center"><sub>Informe abierto en el navegador, con datos ficticios</sub></div>
-
-</details>
-
 ## Alcance
 
 **Esto es una demostración con datos ficticios.** Los contactos, mensajes y revisores son ejemplos. No provienen de un cliente y este repositorio no presenta ventas ni resultados obtenidos.
@@ -160,7 +154,7 @@ Cada integración real requiere desarrollo y pruebas aparte.
 
 ## Contacto
 
-**Siguiente paso: una revisión de tu proceso de ventas.** Puede empezar con un canal de entrada y un tipo de respuesta. El resultado puede ser un flujo acordado, ejemplos probados y una lista de las conexiones que harían falta. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) e indica por dónde llegan tus consultas, quién las responde y qué CRM o canal usas. No envíes datos de clientes.
+**Siguiente paso: una revisión de tu proceso de ventas.** Puede empezar con un canal de entrada y un tipo de respuesta. El resultado puede ser un flujo acordado, ejemplos probados y una lista de las conexiones que harían falta. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica por dónde llegan tus consultas, quién las responde y qué CRM o canal usas. No envíes datos de clientes.
 
 Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
 
@@ -170,7 +164,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

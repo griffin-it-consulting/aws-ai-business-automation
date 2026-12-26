@@ -8,7 +8,7 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
-[Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence](#tested-locally) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
 
@@ -40,6 +40,34 @@ It is a complete sales workflow that runs on your computer, with fictitious cont
 ![Local report with fictitious data](assets/sales-report.png)
 
 <div align="center"><sub>The demonstration's report, with fictitious data.</sub></div>
+
+## Tested locally
+
+**Two runs produced one simulated delivery.** Running the same inquiry twice left one contact and one delivered proposal. The Windows demo used synthetic data, with no AWS services, AI models or outbound messages.
+
+26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
+
+![PowerShell shows one simulated delivery after each run and one proposal in the final count.](assets/local-test/02-consulta-repetida.png)
+
+[Full-size screenshot](assets/local-test/02-consulta-repetida.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+<details>
+<summary><b>Results and supporting screenshots (3)</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Before approval | The process stops in `waiting_approval` with no deliveries |
+| After approval | It completes with one simulated delivery |
+| The same request repeated | Still one contact and one simulated delivery |
+| Automated tests | 21 passed |
+
+Local test with synthetic data. See [Try it](#try-it) for the commands.
+
+- [Pause and approval of the simulated delivery](assets/local-test/01-pausa-y-aprobacion.png)
+- [Automated test results](assets/local-test/03-pruebas.png)
+- [Report opened in the browser, with fictitious data](assets/local-test/04-informe.png)
+
+</details>
 
 ## Try it
 
@@ -101,40 +129,6 @@ Each step is saved in a SQLite database on your computer. The approval is tied t
 
 </details>
 
-## Tested locally
-
-On 26 December 2026 the published version was downloaded and run on a Windows computer, with fictitious data.
-
-| What was tested | Result |
-| --- | --- |
-| Before approval | The process stops in `waiting_approval` with no deliveries |
-| After approval | It completes with one simulated delivery |
-| The same request repeated | Still one contact and one simulated delivery |
-| Automated tests | 21 passed |
-
-**This is not evidence of AWS or artificial intelligence: this version uses neither.** No real message was sent.
-
-![The process waits for approval, then completes with a single simulated delivery](assets/local-test/01-pausa-y-aprobacion.png)
-
-<div align="center"><sub>The process waits for approval, then completes with a single simulated delivery</sub></div>
-
-<details>
-<summary><b>More screenshots (3)</b></summary>
-
-![The demonstration run twice: one contact and one simulated delivery](assets/local-test/02-consulta-repetida.png)
-
-<div align="center"><sub>The demonstration run twice: one contact and one simulated delivery</sub></div>
-
-![The 21 tests](assets/local-test/03-pruebas.png)
-
-<div align="center"><sub>The 21 tests</sub></div>
-
-![Report opened in the browser, with fictitious data](assets/local-test/04-informe.png)
-
-<div align="center"><sub>Report opened in the browser, with fictitious data</sub></div>
-
-</details>
-
 ## Scope
 
 **This is a demonstration with fictitious data.** The contacts, messages and reviewers are examples. They do not come from a client, and this repository reports no sales or achieved results.
@@ -160,7 +154,7 @@ Each real integration needs its own development and testing.
 
 ## Contact
 
-**Next step: a review of your sales process.** It can start with one incoming channel and one type of reply. The result can be an agreed workflow, tested examples and a list of the connections you would need. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-gonzalez-michea/) and say where your enquiries come from, who answers them and which CRM or channel you use. Do not send customer data.
+**Next step: a review of your sales process.** It can start with one incoming channel and one type of reply. The result can be an agreed workflow, tested examples and a list of the connections you would need. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say where your enquiries come from, who answers them and which CRM or channel you use. Do not send customer data.
 
 Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
 
@@ -170,7 +164,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-gonzalez-michea/)
+**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
