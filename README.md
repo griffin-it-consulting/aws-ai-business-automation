@@ -51,6 +51,10 @@ It is a complete sales workflow that runs on your computer, with fictitious cont
 
 [Full-size screenshot](assets/local-test/02-consulta-repetida.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
+**GitHub Actions** · [Two runs against the same SQLite database on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
+
+**22 tests passed on each operating system.** Two processes repeated the inquiry against one SQLite database. Delivery was simulated.
+
 <details>
 <summary><b>Results and supporting screenshots (3)</b></summary>
 
@@ -59,7 +63,7 @@ It is a complete sales workflow that runs on your computer, with fictitious cont
 | Before approval | The process stops in `waiting_approval` with no deliveries |
 | After approval | It completes with one simulated delivery |
 | The same request repeated | Still one contact and one simulated delivery |
-| Automated tests | 21 passed |
+| Automated tests in the original screenshot | 21 passed |
 
 Local test with synthetic data. See [Try it](#try-it) for the commands.
 
@@ -101,17 +105,17 @@ To see the pause, follow the [workflow guide](docs/WORKFLOWS.md). The process st
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    Enquiry --> Validation --> Contacts --> Proposal --> Approval
-    Approval --> SimulatedSending[Simulated sending] --> FollowUp[Follow-up] --> Report
-    Contacts --- SQLite
-    Approval --- SQLite
-```
+![Local test · two runs. Python CLI → SQLite → JSON report. Proposed AWS design · not deployed. Step Functions → AWS Lambda → DynamoDB.](assets/architecture-en.svg)
+
+**Can a retry duplicate a delivery?** Two processes shared one SQLite database and preserved a single simulated delivery. The reviewer was synthetic. No customers were contacted and no AI model ran.
+
+**Next validation.** In isolation, check that expired consent stops the operation and a retry preserves one decision even when the provider does not acknowledge delivery.
+
+[Architecture view](assets/architecture-en.svg) · [Implementation](automation_platform/engine.py) · [Console test](tests/test_demo_replay.py) · [Related screenshot](assets/local-test/01-pausa-y-aprobacion.png)
 
 Each step is saved in a SQLite database on your computer. The approval is tied to the exact text that was reviewed, and is checked again just before sending.
 
-[Architecture and trust boundaries](architecture/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md)
+[Architecture and trust boundaries](architecture/README.md) · [Design decisions](ARCHITECTURE-DECISIONS.md) · [Local flow](architecture/local-sales.mmd)
 
 <details>
 <summary><b>Technical details</b></summary>

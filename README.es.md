@@ -51,6 +51,10 @@ Es un flujo de ventas completo que funciona en tu computador, con contactos fict
 
 [Ampliar captura](assets/local-test/02-consulta-repetida.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
+**GitHub Actions** · [Dos ejecuciones con la misma base SQLite en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
+
+**22 pruebas superadas por sistema operativo.** Se repitió la consulta en dos procesos que compartían la misma base SQLite. El envío se simuló.
+
 <details>
 <summary><b>Resultados y capturas adicionales (3)</b></summary>
 
@@ -59,7 +63,7 @@ Es un flujo de ventas completo que funciona en tu computador, con contactos fict
 | Antes de aprobar | El proceso se detiene en `waiting_approval`, sin envíos |
 | Después de aprobar | Termina con un envío simulado |
 | La misma consulta repetida | Sigue habiendo un contacto y un envío simulado |
-| Pruebas automáticas | 21 aprobadas |
+| Pruebas automáticas de la captura original | 21 aprobadas |
 
 Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruébala](#pruébala).
 
@@ -101,17 +105,17 @@ Para ver la pausa, sigue la [guía de flujos](docs/WORKFLOWS.md) (en inglés). E
 
 ## Arquitectura
 
-```mermaid
-flowchart LR
-    Consulta --> Validación --> Contactos --> Propuesta --> Aprobación
-    Aprobación --> EnvíoSimulado[Envío simulado] --> Seguimiento --> Informe
-    Contactos --- SQLite
-    Aprobación --- SQLite
-```
+![Prueba local · dos ejecuciones. Python CLI → SQLite → Informe JSON. Diseño AWS propuesto · sin desplegar. Step Functions → AWS Lambda → DynamoDB.](assets/architecture-es.svg)
+
+**¿Puede un reintento duplicar el envío?** Dos procesos usaron la misma base SQLite y conservaron una entrega simulada. El revisor es ficticio. No se contactó con clientes ni se utilizaron modelos de IA.
+
+**Próxima validación.** Probar en un entorno aislado que un permiso vencido detenga la operación y que un reintento conserve una sola decisión, incluso si el proveedor no confirma la entrega.
+
+[Vista de arquitectura](assets/architecture-es.svg) · [Implementación](automation_platform/engine.py) · [Prueba de consola](tests/test_demo_replay.py) · [Ver captura relacionada](assets/local-test/01-pausa-y-aprobacion.png)
 
 Cada paso se guarda en una base de datos SQLite en tu computador. La aprobación queda unida al texto exacto que se revisó y vuelve a comprobarse justo antes del envío.
 
-[Arquitectura y límites de confianza](architecture/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md)
+[Arquitectura y límites de confianza](architecture/README.md) · [Decisiones de diseño](ARCHITECTURE-DECISIONS.md) · [Flujo local](architecture/local-sales.mmd)
 
 <details>
 <summary><b>Detalles técnicos</b></summary>
