@@ -4,7 +4,7 @@
 
 # AWS AI Business Automation Platform
 
-**Define quién aprueba cada respuesta a un cliente potencial, y evita mensajes repetidos, antes de conectar tu CRM.**
+**Comprobar si una propuesta requiere aprobación humana y cómo se evita un segundo envío ante una consulta repetida.**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
@@ -14,11 +14,23 @@
 
 ## Probada en local
 
-**Dos ejecuciones, un solo envío simulado.** Al repetir la misma consulta, el registro conservó un contacto y una propuesta entregada. La prueba usó datos ficticios en Windows, sin AWS, modelos de IA ni envíos reales.
-
 26 dic 2026 · Windows · Python 3.10.11 · Código base [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
 
+| Control | Evidencia | Fuente |
+| --- | --- | --- |
+| Prueba | Dos ejecuciones sobre SQLite conservaron un contacto y un único envío simulado. | [Captura](assets/local-test/02-consulta-repetida.png) |
+| Resultado | El flujo esperó la aprobación. La ejecución de referencia pasó 22 pruebas por sistema operativo. | [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) |
+| Seguridad | Secretos, código Python y sintaxis de los flujos de GitHub Actions. | [Análisis](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) |
+| Límite | Se simuló la entrega sin AWS, modelos de IA ni mensajes a clientes. | [Alcance](#alcance) |
+
+[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
 [![PowerShell muestra una entrega simulada después de cada ejecución y una sola propuesta en el resumen.](assets/local-test/02-consulta-repetida.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation)
+
+<details>
+<summary><b>Resultados completos y capturas originales</b></summary>
+
+**Dos ejecuciones, un solo envío simulado.** Al repetir la misma consulta, el registro conservó un contacto y una propuesta entregada. La prueba usó datos ficticios en Windows, sin AWS, modelos de IA ni envíos reales.
 
 <table>
 <tr>
@@ -26,15 +38,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation/3"><img alt="Resultados de las pruebas automáticas" width="400" src="assets/local-test/03-pruebas.png"></a><br><sub>Resultados de las pruebas automáticas · <a href="assets/local-test/03-pruebas.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation) · [Ampliar captura](assets/local-test/02-consulta-repetida.png) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-**GitHub Actions** · [Dos ejecuciones con la misma base SQLite en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
-
-**22 pruebas superadas por sistema operativo.** Se repitió la consulta en dos procesos que compartían la misma base SQLite. El envío se simuló.
-
-<details>
-<summary><b>Ver resultados y alcance de la prueba</b></summary>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -51,64 +54,18 @@ Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruéb
 
 </details>
 
-## El problema
+### Verificación en GitHub Actions
 
-Quieres responder más rápido a quienes preguntan por tus servicios. Antes de conectar un CRM o enviar mensajes automáticos, alguien tiene que decidir:
+[Pruebas automatizadas](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184621) · [Seguridad](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) · [e561737](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e561737b173d99de978d68376f7d63599b987629)
 
-- ¿Quién revisa la respuesta antes de que salga?
-- ¿Qué pasa si la misma consulta llega dos veces?
-- ¿Se puede escribir a alguien que retiró su consentimiento?
-- ¿Cómo se sabe después quién aprobó qué?
+<details>
+<summary><b>Ejecución de referencia y metodología</b></summary>
 
-Automatizar sin estas reglas puede terminar en mensajes repetidos o en respuestas que nadie revisó.
+**GitHub Actions** · [Dos ejecuciones con la misma base SQLite en Ubuntu y Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
 
-## Qué entrega esta demostración
+**22 pruebas superadas por sistema operativo.** Se repitió la consulta en dos procesos que compartían la misma base SQLite. El envío se simuló.
 
-Es un flujo de ventas completo que funciona en tu computador, con contactos ficticios y envíos simulados. Sirve para acordar las reglas antes de conectar sistemas reales.
-
-**No usa inteligencia artificial ni AWS.** El nombre del proyecto describe hacia dónde podría crecer. Hoy las respuestas salen de plantillas fijas.
-
-| Pregunta | Qué puedes revisar |
-| --- | --- |
-| ¿Quién aprueba? | Una pausa que espera a un segundo revisor antes de enviar |
-| ¿Y si llega repetida? | La misma consulta no crea otro contacto ni otro envío |
-| ¿Y si cambia algo? | El envío se bloquea si cambia el texto, vence la aprobación o se retira el consentimiento |
-| ¿Qué queda pendiente? | Un resumen de propuestas, sin nombres ni correos |
-| ¿Qué queda registrado? | Un informe en HTML y JSON con el historial |
-
-![Informe local con datos ficticios](assets/sales-report.png)
-
-<div align="center"><sub>Informe de la demostración, con datos ficticios.</sub></div>
-
-## Pruébala
-
-Todo esto se ejecuta en tu computador. Necesitas Git y Python 3.10 o posterior, sin instalar nada más. No hace falta una cuenta de AWS y no se envía ningún mensaje.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
-cd aws-ai-business-automation
-python -m automation_platform demo
-python -m automation_platform demo
-python -m automation_platform overview
-```
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
-cd aws-ai-business-automation
-python3 -m automation_platform demo
-python3 -m automation_platform demo
-python3 -m automation_platform overview
-```
-
-La demostración se ejecuta dos veces a propósito: el resultado sigue siendo **un contacto y un envío simulado**. Abre `.local/report.html` para ver el informe.
-
-Para ver la pausa, sigue la [guía de flujos](docs/WORKFLOWS.md) (en inglés). El proceso se detiene en `waiting_approval` hasta que otra persona aprueba, y después continúa donde quedó.
-
-[Todos los comandos](QUICKSTART.md) · [Guía para mostrarla](commercial/DEMO-GUIDE.md)
+</details>
 
 ## Arquitectura
 
@@ -140,7 +97,79 @@ Cada paso se guarda en una base de datos SQLite en tu computador. La aprobación
 
 </details>
 
+<details>
+<summary><b>Problema, decisiones y entregables</b></summary>
+
+## El problema
+
+Quieres responder más rápido a quienes preguntan por tus servicios. Antes de conectar un CRM o enviar mensajes automáticos, alguien tiene que decidir:
+
+- ¿Quién revisa la respuesta antes de que salga?
+- ¿Qué pasa si la misma consulta llega dos veces?
+- ¿Se puede escribir a alguien que retiró su consentimiento?
+- ¿Cómo se sabe después quién aprobó qué?
+
+Automatizar sin estas reglas puede terminar en mensajes repetidos o en respuestas que nadie revisó.
+
+## Qué entrega esta demostración
+
+Es un flujo de ventas completo que funciona en tu computador, con contactos ficticios y envíos simulados. Sirve para acordar las reglas antes de conectar sistemas reales.
+
+**No usa inteligencia artificial ni AWS.** El nombre del proyecto describe hacia dónde podría crecer. Hoy las respuestas salen de plantillas fijas.
+
+| Pregunta | Qué puedes revisar |
+| --- | --- |
+| ¿Quién aprueba? | Una pausa que espera a un segundo revisor antes de enviar |
+| ¿Y si llega repetida? | La misma consulta no crea otro contacto ni otro envío |
+| ¿Y si cambia algo? | El envío se bloquea si cambia el texto, vence la aprobación o se retira el consentimiento |
+| ¿Qué queda pendiente? | Un resumen de propuestas, sin nombres ni correos |
+| ¿Qué queda registrado? | Un informe en HTML y JSON con el historial |
+
+![Informe local con datos ficticios](assets/sales-report.png)
+
+<div align="center"><sub>Informe de la demostración, con datos ficticios.</sub></div>
+
+</details>
+
+## Pruébala
+
+<details>
+<summary><b>Reproducir la prueba local paso a paso</b></summary>
+
+Todo esto se ejecuta en tu computador. Necesitas Git y Python 3.10 o posterior, sin instalar nada más. No hace falta una cuenta de AWS y no se envía ningún mensaje.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
+cd aws-ai-business-automation
+python -m automation_platform demo
+python -m automation_platform demo
+python -m automation_platform overview
+```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
+cd aws-ai-business-automation
+python3 -m automation_platform demo
+python3 -m automation_platform demo
+python3 -m automation_platform overview
+```
+
+La demostración se ejecuta dos veces a propósito: el resultado sigue siendo **un contacto y un envío simulado**. Abre `.local/report.html` para ver el informe.
+
+Para ver la pausa, sigue la [guía de flujos](docs/WORKFLOWS.md) (en inglés). El proceso se detiene en `waiting_approval` hasta que otra persona aprueba, y después continúa donde quedó.
+
+[Todos los comandos](QUICKSTART.md) · [Guía para mostrarla](commercial/DEMO-GUIDE.md)
+
+</details>
+
 ## Alcance
+
+<details>
+<summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
 **Esto es una demostración con datos ficticios.** Los contactos, mensajes y revisores son ejemplos. No provienen de un cliente y este repositorio no presenta ventas ni resultados obtenidos.
 
@@ -163,6 +192,8 @@ Cada integración real requiere desarrollo y pruebas aparte.
 
 [Registro completo de validación](VALIDATION.md)
 
+</details>
+
 ## Contacto
 
 **Siguiente paso: una revisión de tu proceso de ventas.** Puede empezar con un canal de entrada y un tipo de respuesta. El resultado puede ser un flujo acordado, ejemplos probados y una lista de las conexiones que harían falta. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica por dónde llegan tus consultas, quién las responde y qué CRM o canal usas. No envíes datos de clientes.
@@ -175,7 +206,7 @@ Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye 
 
 ## Autor
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 

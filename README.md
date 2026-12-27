@@ -4,7 +4,7 @@
 
 # AWS AI Business Automation Platform
 
-**Define who approves each reply to a prospect, and avoid duplicate messages, before you connect your CRM.**
+**Check whether a proposal requires human approval and how duplicate delivery is prevented on retry.**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
@@ -14,11 +14,23 @@
 
 ## Tested locally
 
-**Two runs produced one simulated delivery.** Running the same inquiry twice left one contact and one delivered proposal. The Windows demo used synthetic data, with no AWS services, AI models or outbound messages.
-
 26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
 
+| Check | Evidence | Source |
+| --- | --- | --- |
+| Test | Two runs against SQLite retained one contact and a single simulated delivery. | [Screenshot](assets/local-test/02-consulta-repetida.png) |
+| Result | The workflow waited for approval. The reference run passed 22 tests per operating system. | [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) |
+| Security | Secrets, Python code and GitHub Actions workflow syntax. | [Scan](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) |
+| Limit | Delivery was simulated without AWS, AI models or customer messages. | [Scope](#scope) |
+
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
 [![PowerShell shows one simulated delivery after each run and one proposal in the final count.](assets/local-test/02-consulta-repetida.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation)
+
+<details>
+<summary><b>Full results and original screenshots</b></summary>
+
+**Two runs produced one simulated delivery.** Running the same inquiry twice left one contact and one delivered proposal. The Windows demo used synthetic data, with no AWS services, AI models or outbound messages.
 
 <table>
 <tr>
@@ -26,15 +38,6 @@
 <td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation/3"><img alt="Automated test results" width="400" src="assets/local-test/03-pruebas.png"></a><br><sub>Automated test results · <a href="assets/local-test/03-pruebas.png">Original</a></sub></td>
 </tr>
 </table>
-
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [Full-size screenshot](assets/local-test/02-consulta-repetida.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-**GitHub Actions** · [Two runs against the same SQLite database on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
-
-**22 tests passed on each operating system.** Two processes repeated the inquiry against one SQLite database. Delivery was simulated.
-
-<details>
-<summary><b>View results and test scope</b></summary>
 
 | What was tested | Result |
 | --- | --- |
@@ -51,64 +54,18 @@ Local test with synthetic data. See [Try it](#try-it) for the commands.
 
 </details>
 
-## The problem
+### GitHub Actions verification
 
-You want to reply faster to people who ask about your services. Before connecting a CRM or sending automatic messages, someone has to decide:
+[Automated checks](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184621) · [Security](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) · [e561737](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e561737b173d99de978d68376f7d63599b987629)
 
-- Who reviews the reply before it goes out?
-- What happens if the same enquiry arrives twice?
-- Can you write to someone who withdrew their consent?
-- How do you know later who approved what?
+<details>
+<summary><b>Reference run and methodology</b></summary>
 
-Automating without these rules can end in duplicate messages or replies that nobody reviewed.
+**GitHub Actions** · [Two runs against the same SQLite database on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
 
-## What this demonstration delivers
+**22 tests passed on each operating system.** Two processes repeated the inquiry against one SQLite database. Delivery was simulated.
 
-It is a complete sales workflow that runs on your computer, with fictitious contacts and simulated sending. It helps you agree the rules before connecting real systems.
-
-**It does not use artificial intelligence or AWS.** The project name describes where it could grow. Today the replies come from fixed templates.
-
-| Question | What you can look at |
-| --- | --- |
-| Who approves? | A pause that waits for a second reviewer before sending |
-| What if it arrives twice? | The same enquiry creates no second contact and no second message |
-| What if something changes? | Sending is blocked if the text changes, the approval expires or consent is withdrawn |
-| What is still waiting? | A summary of proposals, without names or email addresses |
-| What is recorded? | An HTML and JSON report with the history |
-
-![Local report with fictitious data](assets/sales-report.png)
-
-<div align="center"><sub>The demonstration's report, with fictitious data.</sub></div>
-
-## Try it
-
-Everything here runs on your computer. You need Git and Python 3.10 or later, with nothing else to install. No AWS account is needed and no message is sent.
-
-**Windows (PowerShell)**
-
-```powershell
-git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
-cd aws-ai-business-automation
-python -m automation_platform demo
-python -m automation_platform demo
-python -m automation_platform overview
-```
-
-**Linux (Bash)**
-
-```bash
-git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
-cd aws-ai-business-automation
-python3 -m automation_platform demo
-python3 -m automation_platform demo
-python3 -m automation_platform overview
-```
-
-The demonstration runs twice on purpose: the result is still **one contact and one simulated message**. Open `.local/report.html` to see the report.
-
-To see the pause, follow the [workflow guide](docs/WORKFLOWS.md). The process stops at `waiting_approval` until someone else approves, then continues where it left off.
-
-[All commands](QUICKSTART.md) · [Guide for presenting it](commercial/DEMO-GUIDE.md)
+</details>
 
 ## Architecture
 
@@ -140,7 +97,79 @@ Each step is saved in a SQLite database on your computer. The approval is tied t
 
 </details>
 
+<details>
+<summary><b>Problem, decisions and deliverables</b></summary>
+
+## The problem
+
+You want to reply faster to people who ask about your services. Before connecting a CRM or sending automatic messages, someone has to decide:
+
+- Who reviews the reply before it goes out?
+- What happens if the same enquiry arrives twice?
+- Can you write to someone who withdrew their consent?
+- How do you know later who approved what?
+
+Automating without these rules can end in duplicate messages or replies that nobody reviewed.
+
+## What this demonstration delivers
+
+It is a complete sales workflow that runs on your computer, with fictitious contacts and simulated sending. It helps you agree the rules before connecting real systems.
+
+**It does not use artificial intelligence or AWS.** The project name describes where it could grow. Today the replies come from fixed templates.
+
+| Question | What you can look at |
+| --- | --- |
+| Who approves? | A pause that waits for a second reviewer before sending |
+| What if it arrives twice? | The same enquiry creates no second contact and no second message |
+| What if something changes? | Sending is blocked if the text changes, the approval expires or consent is withdrawn |
+| What is still waiting? | A summary of proposals, without names or email addresses |
+| What is recorded? | An HTML and JSON report with the history |
+
+![Local report with fictitious data](assets/sales-report.png)
+
+<div align="center"><sub>The demonstration's report, with fictitious data.</sub></div>
+
+</details>
+
+## Try it
+
+<details>
+<summary><b>Run the local test step by step</b></summary>
+
+Everything here runs on your computer. You need Git and Python 3.10 or later, with nothing else to install. No AWS account is needed and no message is sent.
+
+**Windows (PowerShell)**
+
+```powershell
+git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
+cd aws-ai-business-automation
+python -m automation_platform demo
+python -m automation_platform demo
+python -m automation_platform overview
+```
+
+**Linux (Bash)**
+
+```bash
+git clone https://github.com/griffin-it-consulting/aws-ai-business-automation.git
+cd aws-ai-business-automation
+python3 -m automation_platform demo
+python3 -m automation_platform demo
+python3 -m automation_platform overview
+```
+
+The demonstration runs twice on purpose: the result is still **one contact and one simulated message**. Open `.local/report.html` to see the report.
+
+To see the pause, follow the [workflow guide](docs/WORKFLOWS.md). The process stops at `waiting_approval` until someone else approves, then continues where it left off.
+
+[All commands](QUICKSTART.md) · [Guide for presenting it](commercial/DEMO-GUIDE.md)
+
+</details>
+
 ## Scope
+
+<details>
+<summary><b>Coverage, previous checks and limitations</b></summary>
 
 **This is a demonstration with fictitious data.** The contacts, messages and reviewers are examples. They do not come from a client, and this repository reports no sales or achieved results.
 
@@ -163,6 +192,8 @@ Each real integration needs its own development and testing.
 
 [Full validation record](VALIDATION.md)
 
+</details>
+
 ## Contact
 
 **Next step: a review of your sales process.** It can start with one incoming channel and one type of reply. The result can be an agreed workflow, tested examples and a list of the connections you would need. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say where your enquiries come from, who answers them and which CRM or channel you use. Do not send customer data.
@@ -175,7 +206,7 @@ Scope, price and support are agreed separately. This repository does not include
 
 ## Author
 
-**Emanuel González Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
 
 <a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
 
