@@ -18,16 +18,16 @@
 
 26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
 
-![PowerShell shows one simulated delivery after each run and one proposal in the final count.](assets/local-test/02-consulta-repetida.png)
+[![PowerShell shows one simulated delivery after each run and one proposal in the final count.](assets/local-test/02-consulta-repetida.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation)
 
 <table>
 <tr>
-<td valign="top"><a href="assets/local-test/04-informe.png"><img alt="Report opened in the browser, with fictitious data" width="400" src="assets/local-test/04-informe.png"></a><br><sub>Report opened in the browser, with fictitious data</sub></td>
-<td valign="top"><a href="assets/local-test/03-pruebas.png"><img alt="Automated test results" width="400" src="assets/local-test/03-pruebas.png"></a><br><sub>Automated test results</sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation/2"><img alt="Report opened in the browser, with fictitious data" width="400" src="assets/local-test/04-informe.png"></a><br><sub>Report opened in the browser, with fictitious data · <a href="assets/local-test/04-informe.png">Original</a></sub></td>
+<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation/3"><img alt="Automated test results" width="400" src="assets/local-test/03-pruebas.png"></a><br><sub>Automated test results · <a href="assets/local-test/03-pruebas.png">Original</a></sub></td>
 </tr>
 </table>
 
-[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [Full-size screenshot](assets/local-test/02-consulta-repetida.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [Full-size screenshot](assets/local-test/02-consulta-repetida.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
 **GitHub Actions** · [Two runs against the same SQLite database on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
 
