@@ -1,27 +1,29 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS AI Business Automation Platform" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.png" alt="AWS 07/07 · AWS AI Business Automation Platform" width="100%"></a>
 
 # AWS AI Business Automation Platform
 
-**Check whether a proposal requires human approval and how duplicate delivery is prevented on retry.**
+**Can a repeated inquiry trigger a second delivery after human approval?**
 
 [![Check status](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
-[Test evidence (4)](#tested-locally) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Español](README.es.md) · [Test evidence (4)](#tested-locally) · [Architecture](#architecture) · [Try it](#try-it) · [Scope](#scope) · [Contact](#contact)
 
 </div>
 
 ## Tested locally
 
+The workflow waited for approval. Two runs against SQLite left **one contact and one simulated delivery**. [Screenshot](assets/local-test/02-consulta-repetida.png)
+
 26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
 
-| Check | Evidence | Source |
-| --- | --- | --- |
-| Test | Two runs against SQLite retained one contact and a single simulated delivery. | [Screenshot](assets/local-test/02-consulta-repetida.png) |
-| Result | The workflow waited for approval. The reference run passed 22 tests per operating system. | [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) |
-| Security | Secrets, Python code and GitHub Actions workflow syntax. | [Scan](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) |
-| Limit | Delivery was simulated without AWS, AI models or customer messages. | [Scope](#scope) |
+| Check | Observed result and evidence |
+| --- | --- |
+| **Tests** | The reference run passed 22 tests per operating system. [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) |
+| **Security** | Secrets, Python code and GitHub Actions workflow syntax. [Scan](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) |
+
+> **Test boundary.** Delivery was simulated without AWS, AI models or customer messages. [Scope](#scope)
 
 [Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
@@ -133,6 +135,8 @@ It is a complete sales workflow that runs on your computer, with fictitious cont
 
 ## Try it
 
+Run the workflow twice against the same SQLite database. Check the contact and delivery counts after the second run.
+
 <details>
 <summary><b>Run the local test step by step</b></summary>
 
@@ -168,6 +172,8 @@ To see the pause, follow the [workflow guide](docs/WORKFLOWS.md). The process st
 
 ## Scope
 
+[Full validation record](VALIDATION.md) · Coverage, risks and open checks
+
 <details>
 <summary><b>Coverage, previous checks and limitations</b></summary>
 
@@ -190,28 +196,38 @@ Each real integration needs its own development and testing.
 
 **Costs and safety.** The demonstration creates no AWS or model charges. A connected version would have [provider costs](COST-ESTIMATION.md). Data is stored unencrypted and the detailed report includes contact data: use only fictitious data. It does not guarantee more sales or less work. [Security](SECURITY.md) · [Privacy](PRIVACY.md)
 
-[Full validation record](VALIDATION.md)
-
 </details>
 
 ## Contact
 
-**Next step: a review of your sales process.** It can start with one incoming channel and one type of reply. The result can be an agreed workflow, tested examples and a list of the connections you would need. [Contact Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) and say where your enquiries come from, who answers them and which CRM or channel you use. Do not send customer data.
+Choose one incoming channel and specify which responses need human approval.
 
-Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+**[Request a review](https://griffin-it-consulting.github.io/?lang=en#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare the AWS demonstrations](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 0.2.0 (pre-release)](https://github.com/griffin-it-consulting/aws-ai-business-automation/releases/tag/v0.2.0-preview)
+[Proposed pilot](COMMERCIAL-BRIEF.md) · [What it covers](PRODUCT.md) · [Compare solutions](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.md) · [Version 0.2.0 (pre-release)](https://github.com/griffin-it-consulting/aws-ai-business-automation/releases/tag/v0.2.0-preview)
 
 **License.** [Evaluation only](LICENSE.md). You may read the code and try it in order to evaluate it. Commercial use, production use and redistribution require a written agreement with the author. This is not an open source license.
 
+Scope, price and support are agreed separately. This repository does not include a managed service or a service-level agreement (SLA). The project is independent and is not affiliated with or endorsed by AWS.
+
 ## Author
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=en)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-More demonstrations: [Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform) &nbsp;·&nbsp; [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform) &nbsp;·&nbsp; [View all](https://github.com/griffin-it-consulting)
+[06 · Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops) &nbsp; → &nbsp; **07 / 07**
 
 </div>

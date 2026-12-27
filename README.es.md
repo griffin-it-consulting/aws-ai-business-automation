@@ -1,27 +1,29 @@
 <div align="center">
 
-<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS AI Business Automation Platform" width="100%"></a>
+<a href="https://github.com/griffin-it-consulting"><img src="assets/banner.es.png" alt="AWS 07/07 · AWS AI Business Automation Platform" width="100%"></a>
 
 # AWS AI Business Automation Platform
 
-**Comprobar si una propuesta requiere aprobación humana y cómo se evita un segundo envío ante una consulta repetida.**
+**¿Puede una consulta repetida generar un segundo envío después de la aprobación humana?**
 
 [![Estado de las pruebas](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
-[Evidencia (4)](#probada-en-local) &nbsp;·&nbsp; [Pruébala](#pruébala) &nbsp;·&nbsp; [Arquitectura](#arquitectura) &nbsp;·&nbsp; [Alcance](#alcance) &nbsp;·&nbsp; [Contacto](#contacto) &nbsp;·&nbsp; [English](README.md)
+[English](README.md) · [Evidencia (4)](#probada-en-local) · [Arquitectura](#arquitectura) · [Pruébala](#pruébala) · [Alcance](#alcance) · [Contacto](#contacto)
 
 </div>
 
 ## Probada en local
 
+El flujo esperó la aprobación. Dos ejecuciones con SQLite dejaron **un contacto y un envío simulado**. [Captura](assets/local-test/02-consulta-repetida.png)
+
 26 dic 2026 · Windows · Python 3.10.11 · Código base [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
 
-| Control | Evidencia | Fuente |
-| --- | --- | --- |
-| Prueba | Dos ejecuciones sobre SQLite conservaron un contacto y un único envío simulado. | [Captura](assets/local-test/02-consulta-repetida.png) |
-| Resultado | El flujo esperó la aprobación. La ejecución de referencia pasó 22 pruebas por sistema operativo. | [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) |
-| Seguridad | Secretos, código Python y sintaxis de los flujos de GitHub Actions. | [Análisis](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) |
-| Límite | Se simuló la entrega sin AWS, modelos de IA ni mensajes a clientes. | [Alcance](#alcance) |
+| Control | Resultado y evidencia |
+| --- | --- |
+| **Pruebas** | La ejecución de referencia superó 22 pruebas por sistema operativo. [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) |
+| **Seguridad** | Secretos, código Python y sintaxis de los flujos de GitHub Actions. [Análisis](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) |
+
+> **Límite de la prueba.** Se simuló la entrega sin AWS, modelos de IA ni mensajes a clientes. [Alcance](#alcance)
 
 [Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
 
@@ -133,6 +135,8 @@ Es un flujo de ventas completo que funciona en tu computador, con contactos fict
 
 ## Pruébala
 
+Ejecuta el flujo dos veces con la misma base SQLite. Revisa el total de contactos y de envíos simulados después de la segunda ejecución.
+
 <details>
 <summary><b>Reproducir la prueba local paso a paso</b></summary>
 
@@ -168,6 +172,8 @@ Para ver la pausa, sigue la [guía de flujos](docs/WORKFLOWS.md) (en inglés). E
 
 ## Alcance
 
+[Registro completo de validación](VALIDATION.md) · Cobertura, riesgos y comprobaciones pendientes
+
 <details>
 <summary><b>Cobertura, validaciones anteriores y limitaciones</b></summary>
 
@@ -190,28 +196,38 @@ Cada integración real requiere desarrollo y pruebas aparte.
 
 **Costos y seguridad.** La demostración no genera cargos de AWS ni de modelos. Una versión conectada sí tendría [costos de proveedores](COST-ESTIMATION.md). Los datos se guardan sin cifrar y el informe detallado incluye los datos de contacto: usa solo datos ficticios. No garantiza más ventas ni ahorro de trabajo. [Seguridad](SECURITY.md) · [Privacidad](PRIVACY.md)
 
-[Registro completo de validación](VALIDATION.md)
-
 </details>
 
 ## Contacto
 
-**Siguiente paso: una revisión de tu proceso de ventas.** Puede empezar con un canal de entrada y un tipo de respuesta. El resultado puede ser un flujo acordado, ejemplos probados y una lista de las conexiones que harían falta. [Contacta a Emanuel González Michea](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) e indica por dónde llegan tus consultas, quién las responde y qué CRM o canal usas. No envíes datos de clientes.
+Elige un canal de entrada e indica qué respuestas requieren aprobación humana.
 
-Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+**[Solicitar una revisión](https://griffin-it-consulting.github.io/?lang=es#contacto)** · [Email](mailto:emanuelgm1998@gmail.com)
 
-[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre](PRODUCT.md) · [Comparar las demostraciones AWS](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 0.2.0 (preliminar)](https://github.com/griffin-it-consulting/aws-ai-business-automation/releases/tag/v0.2.0-preview)
+[Piloto propuesto](COMMERCIAL-BRIEF.es.md) · [Qué cubre](PRODUCT.md) · [Comparar soluciones](https://github.com/griffin-it-consulting/griffin-it-consulting/blob/main/SOLUTIONS.es.md) · [Versión 0.2.0 (preliminar)](https://github.com/griffin-it-consulting/aws-ai-business-automation/releases/tag/v0.2.0-preview)
 
 **Licencia.** [Solo evaluación](LICENSE.md). Puedes leer el código y probarlo para evaluarlo. El uso comercial, el uso en producción y la redistribución requieren un acuerdo escrito con el autor. No es una licencia de código abierto.
 
+Alcance, precio y soporte se acuerdan por separado. Este repositorio no incluye un servicio gestionado ni un acuerdo de nivel de servicio (SLA). El proyecto es independiente y no está afiliado a AWS ni avalado por AWS.
+
 ## Autor
 
-**Emanuel G.Michea** &nbsp;·&nbsp; [GitHub](https://github.com/griffin-it-consulting) &nbsp;·&nbsp; [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/)
+**Emanuel G.Michea** · [GitHub](https://github.com/griffin-it-consulting) · [LinkedIn](https://www.linkedin.com/in/emanuel-g-michea-b6b202449/) · [Griffin IT Consulting](https://griffin-it-consulting.github.io/?lang=es)
 
-<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" height="40" alt="AWS Certified Developer – Associate" title="AWS Certified Developer – Associate"></a> &nbsp; <a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" height="40" alt="CompTIA Security+ ce" title="CompTIA Security+ ce"></a>
+<p>
+<a href="https://www.credly.com/badges/c7b45e88-75bf-41cf-9637-da95e00c4543"><img src="assets/aws-developer.png" alt="" height="30" align="middle">&nbsp; AWS Certified Developer – Associate</a><br>
+<a href="https://www.credly.com/badges/896d0fff-96f8-4eb8-8428-bc3d9430b7ce"><img src="assets/security-plus.png" alt="" height="30" align="middle">&nbsp; CompTIA Security+ ce</a><br>
+<a href="https://www.credly.com/badges/f972389d-ac86-4ac6-8838-763461348dc6"><img src="assets/amd-rocm-associate.png" alt="" height="30" align="middle">&nbsp; AMD ROCm Certified Associate</a>
+</p>
+
+<p>
+<a href="https://www.credly.com/users/emanuel-gonzalez-michea/badges/credly"><img src="assets/credly.png" alt="Credly by Pearson" height="17" align="middle"></a>
+</p>
+
+---
 
 <div align="center">
 
-Más demostraciones: [Serverless SaaS](https://github.com/griffin-it-consulting/aws-serverless-saas-platform/blob/main/README.es.md) &nbsp;·&nbsp; [DevSecOps Platform](https://github.com/griffin-it-consulting/aws-devsecops-platform/blob/main/README.es.md) &nbsp;·&nbsp; [Ver todas](https://github.com/griffin-it-consulting)
+[06 · Intelligent FinOps](https://github.com/griffin-it-consulting/aws-intelligent-finops/blob/main/README.es.md) &nbsp; → &nbsp; **07 / 07**
 
 </div>
