@@ -8,9 +8,48 @@
 
 [![Check status](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/workflows/checks.yml)
 
-[Test evidence](#tested-locally) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
+[Test evidence (4)](#tested-locally) &nbsp;·&nbsp; [Try it](#try-it) &nbsp;·&nbsp; [Architecture](#architecture) &nbsp;·&nbsp; [Scope](#scope) &nbsp;·&nbsp; [Contact](#contact) &nbsp;·&nbsp; [Español](README.es.md)
 
 </div>
+
+## Tested locally
+
+**Two runs produced one simulated delivery.** Running the same inquiry twice left one contact and one delivered proposal. The Windows demo used synthetic data, with no AWS services, AI models or outbound messages.
+
+26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
+
+![PowerShell shows one simulated delivery after each run and one proposal in the final count.](assets/local-test/02-consulta-repetida.png)
+
+<table>
+<tr>
+<td valign="top"><a href="assets/local-test/04-informe.png"><img alt="Report opened in the browser, with fictitious data" width="400" src="assets/local-test/04-informe.png"></a><br><sub>Report opened in the browser, with fictitious data</sub></td>
+<td valign="top"><a href="assets/local-test/03-pruebas.png"><img alt="Automated test results" width="400" src="assets/local-test/03-pruebas.png"></a><br><sub>Automated test results</sub></td>
+</tr>
+</table>
+
+[Web gallery (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [Full-size screenshot](assets/local-test/02-consulta-repetida.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+**GitHub Actions** · [Two runs against the same SQLite database on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
+
+**22 tests passed on each operating system.** Two processes repeated the inquiry against one SQLite database. Delivery was simulated.
+
+<details>
+<summary><b>View results and test scope</b></summary>
+
+| What was tested | Result |
+| --- | --- |
+| Before approval | The process stops in `waiting_approval` with no deliveries |
+| After approval | It completes with one simulated delivery |
+| The same request repeated | Still one contact and one simulated delivery |
+| Automated tests in the original screenshot | 21 passed |
+
+Local test with synthetic data. See [Try it](#try-it) for the commands.
+
+**Additional screenshots**
+
+- [Pause and approval of the simulated delivery](assets/local-test/01-pausa-y-aprobacion.png)
+
+</details>
 
 ## The problem
 
@@ -40,38 +79,6 @@ It is a complete sales workflow that runs on your computer, with fictitious cont
 ![Local report with fictitious data](assets/sales-report.png)
 
 <div align="center"><sub>The demonstration's report, with fictitious data.</sub></div>
-
-## Tested locally
-
-**Two runs produced one simulated delivery.** Running the same inquiry twice left one contact and one delivered proposal. The Windows demo used synthetic data, with no AWS services, AI models or outbound messages.
-
-26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
-
-![PowerShell shows one simulated delivery after each run and one proposal in the final count.](assets/local-test/02-consulta-repetida.png)
-
-[Full-size screenshot](assets/local-test/02-consulta-repetida.png) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-**GitHub Actions** · [Two runs against the same SQLite database on Ubuntu and Windows](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) · [e1e67df](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/e1e67df4e7a4e83598191d5b845a0c6908b3ab3b)
-
-**22 tests passed on each operating system.** Two processes repeated the inquiry against one SQLite database. Delivery was simulated.
-
-<details>
-<summary><b>Results and supporting screenshots (3)</b></summary>
-
-| What was tested | Result |
-| --- | --- |
-| Before approval | The process stops in `waiting_approval` with no deliveries |
-| After approval | It completes with one simulated delivery |
-| The same request repeated | Still one contact and one simulated delivery |
-| Automated tests in the original screenshot | 21 passed |
-
-Local test with synthetic data. See [Try it](#try-it) for the commands.
-
-- [Pause and approval of the simulated delivery](assets/local-test/01-pausa-y-aprobacion.png)
-- [Automated test results](assets/local-test/03-pruebas.png)
-- [Report opened in the browser, with fictitious data](assets/local-test/04-informe.png)
-
-</details>
 
 ## Try it
 
