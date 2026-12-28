@@ -14,32 +14,55 @@
 
 ## Probada en local
 
-El flujo esperó la aprobación. Dos ejecuciones con SQLite dejaron **un contacto y un envío simulado**. [Captura](assets/local-test/02-consulta-repetida.png)
+El flujo esperó la aprobación. Dos ejecuciones con SQLite dejaron **un contacto y un envío simulado**.
 
 26 dic 2026 · Windows · Python 3.10.11 · Código base [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
 
-| Control | Resultado y evidencia |
-| --- | --- |
-| **Pruebas** | La ejecución de referencia superó 22 pruebas por sistema operativo. [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) |
-| **Seguridad** | Secretos, código Python y sintaxis de los flujos de GitHub Actions. [Análisis](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) |
+<p><a href="assets/local-test/02-consulta-repetida.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-es.svg">
+    <img src="assets/evidence-es.svg" width="100%" alt="Resumen de la prueba · SIMULACIÓN LOCAL · 1 envío simulado. Ejecuciones 2. Contactos 1. Propuestas 1.">
+  </picture>
+</a></p>
+
+[Captura original · 1280 × 706](https://raw.githubusercontent.com/griffin-it-consulting/aws-ai-business-automation/main/assets/local-test/02-consulta-repetida.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+<details>
+<summary><b>Ver las 4 capturas originales</b></summary>
+
+**01 · Dos ejecuciones con la misma consulta**
+
+[![PowerShell muestra una entrega simulada después de cada ejecución y una sola propuesta en el resumen.](assets/local-test/02-consulta-repetida.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-ai-business-automation/main/assets/local-test/02-consulta-repetida.png)
+
+[PNG · 1280 × 706](assets/local-test/02-consulta-repetida.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation)
+
+**02 · Informe de prueba con datos ficticios**
+
+[![Informe de prueba con datos ficticios](assets/local-test/04-informe.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-ai-business-automation/main/assets/local-test/04-informe.png)
+
+[PNG · 1280 × 900](assets/local-test/04-informe.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation/2)
+
+**03 · Pruebas locales de la revisión original**
+
+[![Pruebas locales de la revisión original](assets/local-test/03-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-ai-business-automation/main/assets/local-test/03-pruebas.png)
+
+[PNG · 1280 × 850](assets/local-test/03-pruebas.png) · [Modo cine](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation/3)
+
+**Otras capturas**
+
+- [Pausa y aprobación del envío simulado](assets/local-test/01-pausa-y-aprobacion.png) · 1698 × 1016
+
+</details>
+
+- **Pruebas** · La ejecución de referencia superó 22 pruebas por sistema operativo. [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628)
+- **Seguridad** · Secretos, código Python y sintaxis de los flujos de GitHub Actions. [Análisis](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662)
 
 > **Límite de la prueba.** Se simuló la entrega sin AWS, modelos de IA ni mensajes a clientes. [Alcance](#alcance)
 
-[Abrir en modo cine (3 capturas)](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation) · [Registro de validación](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-[![PowerShell muestra una entrega simulada después de cada ejecución y una sola propuesta en el resumen.](assets/local-test/02-consulta-repetida.png)](https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation)
-
 <details>
-<summary><b>Resultados completos y capturas originales</b></summary>
+<summary><b>Resultados y condiciones de la prueba</b></summary>
 
 **Dos ejecuciones, un solo envío simulado.** Al repetir la misma consulta, el registro conservó un contacto y una propuesta entregada. La prueba usó datos ficticios en Windows, sin AWS, modelos de IA ni envíos reales.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation/2"><img alt="Informe abierto en el navegador, con datos ficticios" width="400" src="assets/local-test/04-informe.png"></a><br><sub>Informe abierto en el navegador, con datos ficticios · <a href="assets/local-test/04-informe.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=es#evidence-ai-business-automation/3"><img alt="Resultados de las pruebas automáticas" width="400" src="assets/local-test/03-pruebas.png"></a><br><sub>Resultados de las pruebas automáticas · <a href="assets/local-test/03-pruebas.png">Original</a></sub></td>
-</tr>
-</table>
 
 | Qué se probó | Resultado |
 | --- | --- |
@@ -49,10 +72,6 @@ El flujo esperó la aprobación. Dos ejecuciones con SQLite dejaron **un contact
 | Pruebas automáticas de la captura original | 21 aprobadas |
 
 Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruébala](#pruébala).
-
-**Más capturas**
-
-- [Pausa y aprobación del envío simulado](assets/local-test/01-pausa-y-aprobacion.png)
 
 </details>
 

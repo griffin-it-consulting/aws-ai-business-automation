@@ -14,32 +14,55 @@
 
 ## Tested locally
 
-The workflow waited for approval. Two runs against SQLite left **one contact and one simulated delivery**. [Screenshot](assets/local-test/02-consulta-repetida.png)
+The workflow waited for approval. Two runs against SQLite left **one contact and one simulated delivery**.
 
 26 Dec 2026 · Windows · Python 3.10.11 · Base revision [`043333e`](https://github.com/griffin-it-consulting/aws-ai-business-automation/commit/043333e32ed17488f5a5ff682eeed5b49f6cb2a2)
 
-| Check | Observed result and evidence |
-| --- | --- |
-| **Tests** | The reference run passed 22 tests per operating system. [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628) |
-| **Security** | Secrets, Python code and GitHub Actions workflow syntax. [Scan](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662) |
+<p><a href="assets/local-test/02-consulta-repetida.png">
+  <picture>
+    <source media="(max-width: 700px)" srcset="assets/evidence-mobile-en.svg">
+    <img src="assets/evidence-en.svg" width="100%" alt="Test summary · LOCAL SIMULATION · 1 simulated delivery. Runs 2. Contacts 1. Proposals 1.">
+  </picture>
+</a></p>
+
+[Original screenshot · 1280 × 706](https://raw.githubusercontent.com/griffin-it-consulting/aws-ai-business-automation/main/assets/local-test/02-consulta-repetida.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
+
+<details>
+<summary><b>View all 4 original screenshots</b></summary>
+
+**01 · Two runs with the same inquiry**
+
+[![PowerShell shows one simulated delivery after each run and one proposal in the final count.](assets/local-test/02-consulta-repetida.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-ai-business-automation/main/assets/local-test/02-consulta-repetida.png)
+
+[PNG · 1280 × 706](assets/local-test/02-consulta-repetida.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation)
+
+**02 · Sample report with synthetic data**
+
+[![Sample report with synthetic data](assets/local-test/04-informe.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-ai-business-automation/main/assets/local-test/04-informe.png)
+
+[PNG · 1280 × 900](assets/local-test/04-informe.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation/2)
+
+**03 · Local tests at the original revision**
+
+[![Local tests at the original revision](assets/local-test/03-pruebas.png)](https://raw.githubusercontent.com/griffin-it-consulting/aws-ai-business-automation/main/assets/local-test/03-pruebas.png)
+
+[PNG · 1280 × 850](assets/local-test/03-pruebas.png) · [Cinema mode](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation/3)
+
+**More screenshots**
+
+- [Pause and approval of the simulated delivery](assets/local-test/01-pausa-y-aprobacion.png) · 1698 × 1016
+
+</details>
+
+- **Tests** · The reference run passed 22 tests per operating system. [CI](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/51962231628)
+- **Security** · Secrets, Python code and GitHub Actions workflow syntax. [Scan](https://github.com/griffin-it-consulting/aws-ai-business-automation/actions/runs/52077184662)
 
 > **Test boundary.** Delivery was simulated without AWS, AI models or customer messages. [Scope](#scope)
 
-[Open in cinema mode (3 screenshots)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation) · [Validation record](VALIDATION.md#local-run-with-screenshots--2026-12-26)
-
-[![PowerShell shows one simulated delivery after each run and one proposal in the final count.](assets/local-test/02-consulta-repetida.png)](https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation)
-
 <details>
-<summary><b>Full results and original screenshots</b></summary>
+<summary><b>Results and test conditions</b></summary>
 
 **Two runs produced one simulated delivery.** Running the same inquiry twice left one contact and one delivered proposal. The Windows demo used synthetic data, with no AWS services, AI models or outbound messages.
-
-<table>
-<tr>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation/2"><img alt="Report opened in the browser, with fictitious data" width="400" src="assets/local-test/04-informe.png"></a><br><sub>Report opened in the browser, with fictitious data · <a href="assets/local-test/04-informe.png">Original</a></sub></td>
-<td valign="top"><a href="https://griffin-it-consulting.github.io/?lang=en#evidence-ai-business-automation/3"><img alt="Automated test results" width="400" src="assets/local-test/03-pruebas.png"></a><br><sub>Automated test results · <a href="assets/local-test/03-pruebas.png">Original</a></sub></td>
-</tr>
-</table>
 
 | What was tested | Result |
 | --- | --- |
@@ -49,10 +72,6 @@ The workflow waited for approval. Two runs against SQLite left **one contact and
 | Automated tests in the original screenshot | 21 passed |
 
 Local test with synthetic data. See [Try it](#try-it) for the commands.
-
-**Additional screenshots**
-
-- [Pause and approval of the simulated delivery](assets/local-test/01-pausa-y-aprobacion.png)
 
 </details>
 
