@@ -82,7 +82,7 @@ Prueba local con datos ficticios. Los comandos para repetirla figuran en [Pruéb
 
 ## Arquitectura
 
-![Prueba local · dos ejecuciones. Python CLI → SQLite → Informe JSON. Diseño AWS propuesto · sin desplegar. Step Functions → AWS Lambda → DynamoDB.](../assets/architecture-es.svg)
+![Las consultas ficticias pasan por SQLite, consentimiento y revisión independiente antes del envío simulado. El flujo de AWS es una propuesta.](../assets/architecture-es.svg)
 
 **¿Puede un reintento duplicar el envío?** Dos procesos usaron la misma base SQLite y conservaron una entrega simulada. El revisor es ficticio. No se contactó con clientes ni se utilizaron modelos de IA.
 

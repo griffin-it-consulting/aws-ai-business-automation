@@ -82,7 +82,7 @@ Local test with synthetic data. See [Try it](#try-it) for the commands.
 
 ## Architecture
 
-![Local test · two runs. Python CLI → SQLite → JSON report. Proposed AWS design · not deployed. Step Functions → AWS Lambda → DynamoDB.](../assets/architecture-en.svg)
+![Synthetic leads pass through SQLite, consent and an independent review before simulated delivery. The AWS callback flow is conceptual.](../assets/architecture-en.svg)
 
 **Can a retry duplicate a delivery?** Two processes shared one SQLite database and preserved a single simulated delivery. The reviewer was synthetic. No customers were contacted and no AI model ran.
 

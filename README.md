@@ -38,18 +38,11 @@ On some systems the command is `python3`. The report is saved in `.local/report.
 
 ## How it works
 
-```mermaid
-stateDiagram-v2
-    direction TB
-    [*] --> Pending: an inquiry arrives
-    Pending --> Approved: another person reviews it
-    Pending --> Rejected
-    Approved --> Sent: simulated message
-    Approved --> Expired: time ran out
-    Approved --> Blocked: consent withdrawn
-```
+![Synthetic leads pass through SQLite, consent and an independent review before simulated delivery. The AWS callback flow is conceptual.](assets/architecture-en.svg)
 
-Everything in this diagram works locally. **Nothing is deployed.** An AWS version could use Step Functions, Lambda and DynamoDB, but it is only a [proposal](docs/DETAILS.md#architecture) without code.
+The local transaction protects against duplicate messages. The proposed AWS workflow would need an authenticated approval callback and an idempotent delivery provider.
+
+[Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/local-sales.svg) · [Implementation](automation_platform/engine.py) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 ## What I decided, and why
 
