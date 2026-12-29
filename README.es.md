@@ -38,18 +38,11 @@ En algunos sistemas el comando es `python3`. El informe queda en `.local/report.
 
 ## Cómo funciona
 
-```mermaid
-stateDiagram-v2
-    direction TB
-    [*] --> Pendiente: llega una consulta
-    Pendiente --> Aprobada: otra persona la revisa
-    Pendiente --> Rechazada
-    Aprobada --> Enviada: envío simulado
-    Aprobada --> Vencida: pasó el plazo
-    Aprobada --> Bloqueada: retiró su consentimiento
-```
+![Las consultas ficticias pasan por SQLite, consentimiento y revisión independiente antes del envío simulado. El flujo de AWS es una propuesta.](assets/architecture-es.svg)
 
-Todo este diagrama funciona en local. **Nada está desplegado.** Una versión en AWS podría usar Step Functions, Lambda y DynamoDB, pero es solo una [propuesta](docs/DETALLES.es.md#arquitectura) sin código.
+La transacción local evita mensajes duplicados. La propuesta en AWS requiere autenticar la aprobación y evitar envíos duplicados en el proveedor.
+
+[Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/local-sales.svg) · [Implementación](automation_platform/engine.py) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
 ## Lo que decidí, y por qué
 
