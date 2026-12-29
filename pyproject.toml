@@ -1,7 +1,7 @@
 [project]
 name = "aws-ai-business-automation"
 version = "0.2.0"
-description = "Local Sales Kit demonstration"
+description = "Sales approval workflow (local demo)"
 requires-python = ">=3.10"
 dependencies = []
 
