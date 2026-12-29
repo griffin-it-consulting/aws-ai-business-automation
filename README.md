@@ -40,7 +40,7 @@ On some systems the command is `python3`. The report is saved in `.local/report.
 
 ```mermaid
 stateDiagram-v2
-    direction LR
+    direction TB
     [*] --> Pending: an inquiry arrives
     Pending --> Approved: another person reviews it
     Pending --> Rejected

@@ -40,7 +40,7 @@ En algunos sistemas el comando es `python3`. El informe queda en `.local/report.
 
 ```mermaid
 stateDiagram-v2
-    direction LR
+    direction TB
     [*] --> Pendiente: llega una consulta
     Pendiente --> Aprobada: otra persona la revisa
     Pendiente --> Rechazada
