@@ -16,7 +16,23 @@
 
 ## La prueba principal
 
-[![Dos ejecuciones de la misma consulta dejan un contacto y un envío simulado](assets/local-test/02-consulta-repetida.png)](assets/local-test/02-consulta-repetida.png)
+[![Dos ejecuciones de la misma consulta dejan un contacto y un envío simulado](assets/evidence-1920/02-consulta-repetida.png)](assets/evidence-full-hd/02-consulta-repetida.png)
+
+[Full HD · 1920 × 1080](assets/evidence-full-hd/02-consulta-repetida.png) · [Sin márgenes](assets/evidence-1920/02-consulta-repetida.png) · [Original](assets/local-test/02-consulta-repetida.png)
+
+<details>
+<summary>Ver las 4 capturas y sus resoluciones</summary>
+
+Las ampliaciones conservan el contenido original. La versión Full HD añade márgenes para evitar recortes.
+
+| Captura | Full HD | Sin márgenes | Original |
+| --- | --- | --- | --- |
+| 01 · Control de envíos duplicados | [Full HD](assets/evidence-full-hd/02-consulta-repetida.png) | [1920 × 1059](assets/evidence-1920/02-consulta-repetida.png) | [Original](assets/local-test/02-consulta-repetida.png) |
+| 02 · Seguimiento de la propuesta | [Full HD](assets/evidence-full-hd/04-informe.png) | [1920 × 1350](assets/evidence-1920/04-informe.png) | [Original](assets/local-test/04-informe.png) |
+| 03 · Validación del flujo de ventas | [Full HD](assets/evidence-full-hd/03-pruebas.png) | [1920 × 1275](assets/evidence-1920/03-pruebas.png) | [Original](assets/local-test/03-pruebas.png) |
+| 04 · Pausa para revisión humana | [Full HD](assets/evidence-full-hd/01-pausa-y-aprobacion.png) | [1920 × 1149](assets/evidence-1920/01-pausa-y-aprobacion.png) | [Original](assets/local-test/01-pausa-y-aprobacion.png) |
+
+</details>
 
 Ejecución del 26 de diciembre de 2026 en Windows. Las 22 pruebas automáticas también corren en Linux. [Registro](VALIDATION.md) · [Más capturas](docs/DETALLES.es.md#probada-en-local)
 
