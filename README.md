@@ -16,21 +16,15 @@
 
 ## The main test
 
-[![Two runs of the same inquiry leave one contact and one simulated message](assets/evidence-1920/02-consulta-repetida.png)](assets/evidence-full-hd/02-consulta-repetida.png)
-
-[Full HD · 1920 × 1080](assets/evidence-full-hd/02-consulta-repetida.png) · [No margins](assets/evidence-1920/02-consulta-repetida.png) · [Original](assets/local-test/02-consulta-repetida.png)
+[![Two runs of the same inquiry leave one contact and one simulated message](assets/evidence-1920/02-consulta-repetida.png)](assets/evidence-1920/02-consulta-repetida.png)
 
 <details>
-<summary>View all 4 screenshots and resolutions</summary>
+<summary>View all 4 screenshots · 1920 px</summary>
 
-The enlargements preserve the original content. The Full HD version adds margins to avoid cropping.
-
-| Screenshot | Full HD | No margins | Original |
-| --- | --- | --- | --- |
-| 01 · Duplicate delivery prevention | [Full HD](assets/evidence-full-hd/02-consulta-repetida.png) | [1920 × 1059](assets/evidence-1920/02-consulta-repetida.png) | [Original](assets/local-test/02-consulta-repetida.png) |
-| 02 · Proposal tracking | [Full HD](assets/evidence-full-hd/04-informe.png) | [1920 × 1350](assets/evidence-1920/04-informe.png) | [Original](assets/local-test/04-informe.png) |
-| 03 · Sales workflow validation | [Full HD](assets/evidence-full-hd/03-pruebas.png) | [1920 × 1275](assets/evidence-1920/03-pruebas.png) | [Original](assets/local-test/03-pruebas.png) |
-| 04 · Pause for human review | [Full HD](assets/evidence-full-hd/01-pausa-y-aprobacion.png) | [1920 × 1149](assets/evidence-1920/01-pausa-y-aprobacion.png) | [Original](assets/local-test/01-pausa-y-aprobacion.png) |
+1. [Duplicate delivery prevention](assets/evidence-1920/02-consulta-repetida.png)
+2. [Proposal tracking](assets/evidence-1920/04-informe.png)
+3. [Sales workflow validation](assets/evidence-1920/03-pruebas.png)
+4. [Pause for human review](assets/evidence-1920/01-pausa-y-aprobacion.png)
 
 </details>
 
