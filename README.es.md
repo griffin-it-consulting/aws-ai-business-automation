@@ -1,4 +1,4 @@
-<img src="assets/banner.es.png" alt="Flujo de aprobación de ventas, demo local. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.es.png" alt="Griffin IT Consulting™ · SERIE AWS 07 / 07 · Business Automation · Aprobación de ventas · Demo local en Python · Emanuel G. Michea" width="100%">
 
 # Flujo de aprobación de ventas (demo local)
 
