@@ -1,4 +1,4 @@
-<img src="assets/banner.png" alt="Sales approval workflow, local demo. Emanuel G. Michea, Cloud Engineer" width="100%">
+<img src="assets/banner.png" alt="Griffin IT Consulting™ · AWS SERIES 07 / 07 · Business Automation · Sales approval · Local Python demo · Emanuel G. Michea" width="100%">
 
 # Sales approval workflow (local demo)
 
