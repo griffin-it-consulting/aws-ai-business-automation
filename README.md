@@ -50,7 +50,9 @@ On some systems the command is `python3`. The report is saved in `.local/report.
 
 ![Synthetic leads pass through SQLite, consent and an independent review before simulated delivery. The AWS callback flow is conceptual.](assets/architecture-en.svg)
 
-The local transaction protects against duplicate messages. The proposed AWS workflow would need an authenticated approval callback and an idempotent delivery provider.
+**Transaction scope.** SQLite records the simulated delivery and its audit entry in one transaction. Repeating the same inquiry produced one delivery. An external provider could accept a message just before the application loses the connection, leaving the outcome uncertain.
+
+**Before connecting a provider.** The proposed AWS flow needs an authenticated approval callback. Use the proposal ID as an idempotency key and test a lost acknowledgement. A retry should resolve to the original delivery, with the provider's receipt linked to the [local audit record](automation_platform/engine.py).
 
 [Open full size](assets/architecture-en.svg) · [Detailed views](architecture/diagrams/local-sales.svg) · [Implementation](automation_platform/engine.py) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 

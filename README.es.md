@@ -50,7 +50,9 @@ En algunos sistemas el comando es `python3`. El informe queda en `.local/report.
 
 ![Las consultas ficticias pasan por SQLite, consentimiento y revisión independiente antes del envío simulado. El flujo de AWS es una propuesta.](assets/architecture-es.svg)
 
-La transacción local evita mensajes duplicados. La propuesta en AWS requiere autenticar la aprobación y evitar envíos duplicados en el proveedor.
+**Alcance de la transacción.** SQLite registra el envío simulado y su auditoría en una sola transacción. Al repetir la consulta se registró un único envío. Un proveedor externo podría aceptar el mensaje justo antes de que se corte la conexión, lo que dejaría el resultado sin confirmar.
+
+**Antes de integrar un proveedor.** El flujo propuesto en AWS requiere autenticar la respuesta de aprobación. La prueba debe usar el identificador de la propuesta como clave de idempotencia y simular la pérdida de la confirmación. El reintento debe recuperar el envío original y vincular el comprobante del proveedor con el [registro de auditoría local](automation_platform/engine.py).
 
 [Ampliar diagrama](assets/architecture-es.svg) · [Detalle técnico](architecture/diagrams/local-sales.svg) · [Implementación](automation_platform/engine.py) · [AWS Architecture Icons](https://aws.amazon.com/architecture/icons/)
 
